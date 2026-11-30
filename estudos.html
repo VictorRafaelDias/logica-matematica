@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lógica Matemática | Estudos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-parte="Estudos">
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a class="marca" href="index.html"><span>∧</span>Lógica Matemática</a>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="estudos.html" aria-current="page">Estudos</a>
+        <a href="mapa-mental.html">Mapa Mental</a>
+        <a href="fatec.html">Fatec Cotia</a>
+        <a href="sobre.html">Sobre mim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>📚 Área de estudos</h1>
+      <p>Todos os assuntos das aulas. Cada um tem a explicação formal (📘), a explicação para uma criança (🧒), um exemplo (🍎) e um desafio com resposta (✏️).</p>
+      <div class="barra">
+        <div class="subabas">
+          <a href="estudos.html" aria-current="page">📘 Conteúdo</a>
+          <a href="listas.html">📝 Listas resolvidas</a>
+          <a href="tabelas.html">📊 Tabelas-verdade</a>
+        </div>
+        <a class="baixar" href="pdf/estudos.pdf" download="Logica-Matematica-Estudos.pdf" title="Baixar Estudos em PDF" aria-label="Baixar Estudos em PDF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a>
+      </div>
+    </section>
+
+    <div class="estudos" style="margin-top:24px">
+      <aside class="card indice">
+        <strong>Assuntos</strong>
+        <a href="tabelas.html">📊 Tabelas-verdade e conectivos</a>
+        <a href="listas.html">📝 Listas resolvidas</a>
+        <a href="#proposicoes">1. Proposições</a>
+        <a href="#conectivos">2. Conectivos lógicos</a>
+        <a href="#traduzir">3. Traduzir e negar frases</a>
+        <a href="#operacoes">4. Operações lógicas</a>
+        <a href="#tabelas">5. Tabelas-verdade</a>
+        <a href="#tautologias">6. Tautologia, contradição e contingência</a>
+        <a href="#implicacao">7. Implicação lógica</a>
+        <a href="#equivalencia">8. Equivalência lógica</a>
+        <a href="#algebra">9. Álgebra: as leis</a>
+        <a href="#simplificar">10. Simplificar e converter</a>
+        <a href="#argumentos">11. Argumentos e método dedutivo</a>
+        <a href="#inferencia">12. Regras de inferência</a>
+        <a href="#inferencia-equivalencia">13. Inferência + equivalências</a>
+        <a href="#demonstracoes">14. Demonstração condicional e indireta</a>
+        <a href="#sentencas">15. Sentenças abertas</a>
+        <a href="#quantificadores">16. Quantificadores</a>
+        <a href="#predicados">17. Lógica de predicados</a>
+        <a href="#prolog">18. Programação em lógica (Prolog)</a>
+        <a href="#circuitos">19. Circuitos e portas lógicas</a>
+        <a href="#nand-nor">20. NAND (↑) e NOR (↓)</a>
+        <a href="#formas-normais">21. Formas normais e dualidade</a>
+        <a href="#revisao">22. Revisão e exercícios</a>
+        <a href="#gerador">🧮 Gerador de tabela-verdade</a>
+      </aside>
+
+      <div>
+        <!-- 1 -->
+        <section class="card topico" id="proposicoes">
+          <span class="tag">Aula 1</span>
+          <h2>1. Proposições</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Proposição</strong> é toda sentença declarativa que pode ser classificada como <strong>verdadeira (V)</strong> ou <strong>falsa (F)</strong>, nunca as duas. Costuma ser representada pelas letras <em>p, q, r, s</em>.</p>
+            <p>A lógica clássica se apoia em três princípios:</p>
+            <ul>
+              <li><strong>Identidade:</strong> toda proposição é igual a ela mesma.</li>
+              <li><strong>Não contradição:</strong> uma proposição não pode ser V e F ao mesmo tempo.</li>
+              <li><strong>Terceiro excluído:</strong> ou ela é V, ou é F; não existe uma terceira opção.</li>
+            </ul>
+            <p>O <strong>valor lógico</strong> de p é V ou F. Também se escreve <strong>1</strong> para uma proposição sempre verdadeira e <strong>0</strong> para uma sempre falsa. Para mostrar que uma afirmação geral é falsa, basta um <strong>contraexemplo</strong>: “todo número divisível por 5 termina em 5” é F, por causa do 10.</p>
+            <p>Uma proposição é <strong>simples</strong> quando traz uma única afirmação e <strong>composta</strong> quando junta outras por meio de conectivos.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Proposição é uma frase que dá para responder com “é verdade” ou “é mentira”. Se você não consegue responder assim, não é proposição.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplos</h4>
+            <ul>
+              <li>“O gato é um animal.” ✅ É proposição (verdadeira).</li>
+              <li>“2 + 2 = 5.” ✅ É proposição (falsa).</li>
+              <li>“Que horas são?” ❌ É pergunta, não é proposição.</li>
+              <li>“Feche a porta!” ❌ É ordem, não é proposição.</li>
+              <li>“x + 1 = 3.” ❌ Depende de quem é x (é uma sentença aberta).</li>
+            </ul>
+          </div>
+          <details><summary>✏️ Desafio: “Hoje vai chover?” é uma proposição?</summary><p>Não. É uma pergunta, então não pode ser verdadeira nem falsa. Já “Hoje vai chover” é uma declaração.</p></details>
+        </section>
+
+        <!-- 2 -->
+        <section class="card topico" id="conectivos">
+          <span class="tag">Aula 1</span>
+          <h2>2. Conectivos lógicos</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Conectivos</strong> são palavras ou expressões que formam novas proposições a partir de outras. O valor da proposição composta depende apenas do valor das proposições que a formam.</p>
+          </div>
+          <div class="rolagem">
+            <table class="texto">
+              <thead><tr><th>Símbolo</th><th>Leitura</th><th>Nome</th><th>Quando é verdadeiro?</th></tr></thead>
+              <tbody>
+                <tr><td class="cel-f">¬p</td><td>não p</td><td>Negação</td><td>Quando p é falso</td></tr>
+                <tr><td class="cel-f">p ∧ q</td><td>p e q</td><td>Conjunção</td><td>Só quando os dois são verdadeiros</td></tr>
+                <tr><td class="cel-f">p ∨ q</td><td>p ou q</td><td>Disjunção</td><td>Quando pelo menos um é verdadeiro</td></tr>
+                <tr><td class="cel-f">p ⊻ q</td><td>ou p, ou q</td><td>Disjunção exclusiva</td><td>Quando só um deles é verdadeiro</td></tr>
+                <tr><td class="cel-f">p → q</td><td>se p, então q</td><td>Condicional</td><td>Só é falso se p for V e q for F</td></tr>
+                <tr><td class="cel-f">p ↔ q</td><td>p se, e somente se, q</td><td>Bicondicional</td><td>Quando os dois têm o mesmo valor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Conectivo é como uma <strong>cola</strong> que junta frases. Cada cola tem uma regrinha para dizer se a frase grande ficou verdadeira.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>p: “Está sol.” &nbsp; q: “Vou ao parque.”</p>
+            <ul>
+              <li>¬p: “Não está sol.”</li>
+              <li>p ∧ q: “Está sol <strong>e</strong> vou ao parque.”</li>
+              <li>p ∨ q: “Está sol <strong>ou</strong> vou ao parque.”</li>
+              <li>p → q: “<strong>Se</strong> está sol, <strong>então</strong> vou ao parque.”</li>
+              <li>p ↔ q: “Vou ao parque <strong>se, e somente se</strong>, está sol.”</li>
+            </ul>
+          </div>
+          <p>Veja também <a href="#traduzir">como traduzir e negar frases</a>.</p>
+          <details><summary>✏️ Desafio: como se escreve “não está sol e vou ao parque”?</summary><p>¬p ∧ q</p></details>
+        </section>
+
+        <!-- traduzir -->
+        <section class="card topico" id="traduzir">
+          <span class="tag">Listas 1 e 2</span>
+          <h2>3. Traduzir e negar frases</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Para passar uma frase para símbolos: (1) separe as proposições simples e dê uma letra a cada uma; (2) identifique as palavras de ligação; (3) use parênteses para respeitar a pontuação e o sentido.</p>
+            <p>Em p → q, <strong>p é o antecedente</strong> e <strong>q é o consequente</strong>.</p>
+          </div>
+          <h3>🗣️ Dicionário: do português para os símbolos</h3>
+          <div class="rolagem"><table class="texto"><thead><tr><th>Na frase aparece…</th><th>Escreva</th></tr></thead><tbody><tr><td>p <strong>e</strong> q · p <strong>mas</strong> q · p, <strong>no entanto</strong>, q</td><td class="cel-f">p ∧ q</td></tr><tr><td>p <strong>ou</strong> q</td><td class="cel-f">p ∨ q</td></tr><tr><td><strong>ou</strong> p, <strong>ou</strong> q · p ou q, <strong>mas não ambos</strong></td><td class="cel-f">p ⊻ q</td></tr><tr><td><strong>nem</strong> p, <strong>nem</strong> q</td><td class="cel-f">¬p ∧ ¬q &nbsp;(ou p ↓ q)</td></tr><tr><td><strong>não é verdade que</strong> p</td><td class="cel-f">¬p</td></tr><tr><td><strong>se</strong> p, <strong>então</strong> q · p <strong>implica</strong> q · q é <strong>consequência</strong> de p</td><td class="cel-f">p → q</td></tr><tr><td>p é condição <strong>suficiente</strong> para q</td><td class="cel-f">p → q</td></tr><tr><td>q é condição <strong>necessária</strong> para p</td><td class="cel-f">p → q</td></tr><tr><td>p <strong>somente se</strong> q · p <strong>apenas se</strong> q · p <strong>só quando</strong> q</td><td class="cel-f">p → q</td></tr><tr><td>p <strong>se</strong> q · p <strong>quando</strong> q</td><td class="cel-f">q → p</td></tr><tr><td>p <strong>se, e somente se</strong>, q · p é <strong>necessário e suficiente</strong> para q</td><td class="cel-f">p ↔ q</td></tr></tbody></table></div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p><strong>Suficiente</strong> é “isso já basta”: ser cachorro basta para ser animal. <strong>Necessário</strong> é “sem isso não dá”: ser animal é necessário para ser cachorro, mas não basta.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplos</h4>
+            <ul>
+              <li>“Se chover ou nevar, a aula será on-line.” → (C ∨ N) → A</li>
+              <li>“Tanto estudar quanto revisar basta para passar.” → (E → P) ∧ (R → P), que equivale a (E ∨ R) → P</li>
+              <li>“Passar não significa que estudei.” → ¬(P → E)</li>
+            </ul>
+          </div>
+          <h3>🚫 Como negar uma frase</h3>
+          <div class="rolagem"><table class="texto"><thead><tr><th>Frase</th><th>Negação correta</th></tr></thead><tbody><tr><td>p <strong>e</strong> q</td><td>não p <strong>ou</strong> não q</td></tr><tr><td>p <strong>ou</strong> q</td><td>não p <strong>e</strong> não q</td></tr><tr><td><strong>se</strong> p, então q</td><td>p <strong>e</strong> não q</td></tr><tr><td>p <strong>se, e somente se</strong>, q</td><td><strong>ou</strong> p, <strong>ou</strong> q (exclusivo)</td></tr><tr><td><strong>Todo</strong> A é B</td><td><strong>Algum</strong> A <strong>não</strong> é B</td></tr><tr><td><strong>Algum</strong> A é B</td><td><strong>Nenhum</strong> A é B</td></tr><tr><td><strong>Nenhum</strong> A é B</td><td><strong>Algum</strong> A é B</td></tr><tr><td><strong>Algum</strong> A <strong>não</strong> é B</td><td><strong>Todo</strong> A é B</td></tr><tr><td><strong>Sempre</strong> acontece</td><td><strong>Nem sempre</strong> acontece</td></tr><tr><td><strong>Algumas vezes</strong> acontece</td><td><strong>Nunca</strong> acontece</td></tr><tr><td>x &lt; 5 &nbsp;·&nbsp; x ≤ 5 &nbsp;·&nbsp; x = 5</td><td>x ≥ 5 &nbsp;·&nbsp; x &gt; 5 &nbsp;·&nbsp; x ≠ 5</td></tr></tbody></table></div>
+          <div class="bloco exemplo">
+            <h4>⚠️ Armadilhas</h4>
+            <ul>
+              <li>O contrário não é a negação: negar “é branco” é “<strong>não</strong> é branco”, e não “é preto”.</li>
+              <li>Negar “<strong>todos</strong> são pretos” não é “nenhum é preto”, e sim “<strong>algum não</strong> é preto”.</li>
+            </ul>
+          </div>
+          <details><summary>✏️ Desafio: negue “Todo aluno estuda e trabalha”.</summary><p>“Algum aluno não estuda <strong>ou</strong> não trabalha.”</p></details>
+        </section>
+
+        <!-- 3 -->
+        <section class="card topico" id="operacoes">
+          <span class="tag">Aula 2</span>
+          <h2>4. Operações lógicas sobre proposições</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>As operações lógicas são as “contas” da lógica. Cada conectivo define uma operação, e o resultado é descrito por sua <strong>tabela-verdade</strong>.</p>
+          </div>
+          <h3>Negação (¬) — inverte o valor</h3>
+          <div data-tabela="¬p"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>É o botão do contrário: o que era “sim” vira “não”.</p></div>
+
+          <h3>Conjunção (∧) — “e”</h3>
+          <div data-tabela="p ∧ q"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>Para ganhar sorvete você precisa arrumar a cama <strong>e</strong> guardar os brinquedos. Faltou um, não ganha.</p></div>
+
+          <h3>Disjunção (∨) — “ou”</h3>
+          <div data-tabela="p ∨ q"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>Pode pagar com moeda <strong>ou</strong> com nota. Qualquer um serve, e os dois também. Só não dá se você não tiver nenhum.</p></div>
+
+          <h3>Disjunção exclusiva (⊻) — “ou… ou”</h3>
+          <div data-tabela="p ⊻ q"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>No lanche você escolhe <strong>ou</strong> suco <strong>ou</strong> refrigerante. Um só, nunca os dois.</p></div>
+
+          <h3>Condicional (→) — “se… então”</h3>
+          <div data-tabela="p → q"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>É uma promessa: “<strong>Se</strong> você tirar 10, <strong>então</strong> ganha um presente”. A promessa só é quebrada se você tirar 10 e não ganhar o presente. Se não tirou 10, ninguém mentiu.</p></div>
+
+          <h3>Bicondicional (↔) — “se, e somente se”</h3>
+          <div data-tabela="p ↔ q"></div>
+          <div class="bloco crianca"><h4>🧒</h4><p>É um combinado de mão dupla: a luz acende se, e somente se, o interruptor está ligado. Os dois andam sempre juntos.</p></div>
+
+          <div class="bloco exemplo">
+            <h4>🍎 Calculando o valor de uma fórmula</h4>
+            <p>Se p = V, q = F e r = V, quanto vale (p ∨ q) ∧ ¬r?</p>
+            <p>(V ∨ F) ∧ ¬V → V ∧ F → <strong>F</strong></p>
+          </div>
+          <details><summary>✏️ Desafio: se p é V e q é F, quanto vale (p ∨ q) → q?</summary><p>p ∨ q é V. Depois fica V → F, que é <strong>F</strong>.</p></details>
+        </section>
+
+        <!-- 4 -->
+        <section class="card topico" id="tabelas">
+          <span class="tag">Aula 3</span>
+          <h2>5. Construção de tabelas-verdade</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>A tabela-verdade mostra o valor de uma proposição composta para <strong>todas</strong> as combinações possíveis das proposições simples. Com <em>n</em> proposições simples, a tabela tem <strong>2ⁿ linhas</strong>. A mesma conta vale para n chaves com dois estados (ligado/desligado): há 2ⁿ configurações.</p>
+            <p>Passo a passo:</p>
+            <ol>
+              <li>Conte as proposições simples e calcule 2ⁿ (2 → 4 linhas; 3 → 8 linhas).</li>
+              <li>Na primeira coluna, preencha metade com V e metade com F; na seguinte, alterne na metade desse tamanho; e assim por diante.</li>
+              <li>Resolva primeiro o que está dentro dos parênteses.</li>
+              <li>Siga a ordem de precedência: <strong>¬, ∧, ∨, →, ↔</strong>.</li>
+              <li>A última coluna é a resposta.</li>
+            </ol>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>É uma lista com todos os “e se…?” possíveis. E se for verdade as duas? E se só uma for? E se nenhuma for? Você escreve todos para não esquecer nenhum.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: (p ∧ q) → ¬r</h4>
+            <p>São 3 proposições, então 2³ = 8 linhas.</p>
+            <div data-tabela="(p ∧ q) → ¬r"></div>
+          </div>
+          <details><summary>✏️ Desafio: quantas linhas tem a tabela com p, q, r e s?</summary><p>2⁴ = <strong>16 linhas</strong>.</p></details>
+        </section>
+
+        <!-- 5 -->
+        <section class="card topico" id="tautologias">
+          <span class="tag">Aula 4</span>
+          <h2>6. Tautologia, contradição e contingência</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <ul>
+              <li><strong>Tautologia:</strong> proposição composta cuja última coluna só tem V.</li>
+              <li><strong>Contradição:</strong> a última coluna só tem F.</li>
+              <li><strong>Contingência:</strong> a última coluna tem V e F.</li>
+            </ul>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p><strong>Tautologia</strong> é a frase que sempre acerta. <strong>Contradição</strong> é a que sempre erra. <strong>Contingência</strong> é a que às vezes acerta e às vezes erra.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplos</h4>
+            <p>“Está chovendo ou não está chovendo” → sempre verdade (tautologia):</p>
+            <div data-tabela="p ∨ ¬p"></div>
+            <p>“Está chovendo e não está chovendo” → impossível (contradição):</p>
+            <div data-tabela="p ∧ ¬p"></div>
+            <p>“Se está chovendo, a rua alaga” → depende (contingência):</p>
+            <div data-tabela="p → q"></div>
+          </div>
+          <details><summary>✏️ Desafio: (p ∧ q) → p é o quê?</summary><p><strong>Tautologia</strong>. Confira no <a href="#gerador">gerador de tabela-verdade</a>.</p></details>
+        </section>
+
+        <!-- 6 -->
+        <section class="card topico" id="implicacao">
+          <span class="tag">Aula 5</span>
+          <h2>7. Implicação lógica</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Dizemos que <strong>P implica logicamente Q</strong> (P ⇒ Q) quando Q é verdadeira em todas as linhas em que P é verdadeira. Isso equivale a dizer que <strong>P → Q é uma tautologia</strong>.</p>
+            <p>Atenção: <strong>→</strong> é um conectivo (forma uma proposição); <strong>⇒</strong> é uma relação entre proposições (afirma que o condicional nunca falha).</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Uma coisa implica outra quando, <strong>sempre</strong> que a primeira acontece, a segunda acontece junto, sem nenhuma exceção.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>Se é verdade que “tenho um gato <strong>e</strong> um cachorro”, com certeza é verdade que “tenho um gato”. Logo, p ∧ q ⇒ p.</p>
+            <div data-tabela="(p ∧ q) → p"></div>
+          </div>
+          <details><summary>✏️ Desafio: p ⇒ p ∨ q é verdadeiro?</summary><p>Sim. Sempre que p é V, p ∨ q também é V.</p></details>
+        </section>
+
+        <!-- 7 -->
+        <section class="card topico" id="equivalencia">
+          <span class="tag">Aula 6</span>
+          <h2>8. Equivalência lógica</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Duas proposições são <strong>logicamente equivalentes</strong> (P ⇔ Q) quando têm tabelas-verdade idênticas, ou seja, quando <strong>P ↔ Q é uma tautologia</strong>.</p>
+            <p>A partir de p → q formam-se:</p>
+            <ul>
+              <li><strong>Recíproca:</strong> q → p (não é equivalente à original).</li>
+              <li><strong>Contrária:</strong> ¬p → ¬q (não é equivalente à original).</li>
+              <li><strong>Contrapositiva:</strong> ¬q → ¬p (<strong>é equivalente</strong> à original).</li>
+            </ul>
+            <p>Outra equivalência muito usada: p → q ⇔ ¬p ∨ q.</p>
+            <div class="rolagem"><table class="texto"><thead><tr><th>Forma</th><th>Fórmula</th><th>Exemplo a partir de x = 0 → x &lt; 1</th></tr></thead><tbody><tr><td>Original</td><td class="cel-f">p → q</td><td class="cel-f">x = 0 → x &lt; 1</td></tr><tr><td>Recíproca</td><td class="cel-f">q → p</td><td class="cel-f">x &lt; 1 → x = 0</td></tr><tr><td>Contrária</td><td class="cel-f">¬p → ¬q</td><td class="cel-f">x ≠ 0 → x ≥ 1</td></tr><tr><td>Contrapositiva</td><td class="cel-f">¬q → ¬p</td><td class="cel-f">x ≥ 1 → x ≠ 0</td></tr></tbody></table></div>
+            <p>A recíproca e a contrária são equivalentes entre si. Em combinações, resolva uma de cada vez: a contrapositiva da recíproca é a contrária.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>São duas frases com roupas diferentes, mas que querem dizer a mesma coisa. Quando uma é verdade, a outra também é; quando uma é mentira, a outra também.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>“Se é um cachorro, então é um animal” é o mesmo que “Se não é um animal, então não é um cachorro”.</p>
+            <div class="tabelas">
+              <div data-tabela="p → q"></div>
+              <div data-tabela="¬q → ¬p"></div>
+            </div>
+          </div>
+          <details><summary>✏️ Desafio: qual é a contrapositiva de “se estudo, então passo”?</summary><p>“Se não passei, então não estudei.”</p></details>
+        </section>
+
+        <!-- 8 -->
+        <section class="card topico" id="algebra">
+          <span class="tag">Aula 7</span>
+          <h2>9. Álgebra das proposições: as leis</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>São equivalências já demonstradas que permitem trocar uma fórmula por outra de mesmo valor lógico, sem montar a tabela-verdade. P, Q e R são proposições, <strong>1</strong> é a proposição sempre verdadeira e <strong>0</strong> a sempre falsa.</p>
+            <p>Para <strong>provar</strong> uma lei, monta-se a tabela-verdade: os dois lados têm de ser iguais em todas as linhas. Veja <a href="tabelas.html#leis">as tabelas das 11 leis</a>.</p>
+          </div>
+          <div class="rolagem"><table class="texto leis"><thead><tr><th>Nº</th><th>Lei</th><th>Fórmulas</th><th>Para lembrar</th></tr></thead><tbody><tr><td>1</td><td><strong>Lei idempotente</strong></td><td class="cel-f">P ∧ P ⇔ P<br>P ∨ P ⇔ P</td><td>Repetir a mesma frase não muda nada.<span class="quando">Quando usar: Sumir com repetições.</span></td></tr><tr><td>2</td><td><strong>Lei da absorção</strong></td><td class="cel-f">(P ∧ Q) ∨ P ⇔ P<br>(P ∨ Q) ∧ P ⇔ P</td><td>A letra sozinha “engole” o parêntese que a contém.<span class="quando">Quando usar: P aparece sozinho e dentro de um parêntese com o outro conectivo.</span></td></tr><tr><td>3</td><td><strong>Lei da negação</strong></td><td class="cel-f">¬(¬P) ⇔ P</td><td>Dois “não” se cancelam.<span class="quando">Quando usar: Aparecer ¬¬.</span></td></tr><tr><td>4</td><td><strong>Lei comutativa</strong></td><td class="cel-f">P ∧ Q ⇔ Q ∧ P<br>P ∨ Q ⇔ Q ∨ P</td><td>A ordem não importa.<span class="quando">Quando usar: Trocar a ordem para juntar letras iguais.</span></td></tr><tr><td>5</td><td><strong>Lei associativa</strong></td><td class="cel-f">(P ∧ Q) ∧ R ⇔ P ∧ (Q ∧ R)<br>(P ∨ Q) ∨ R ⇔ P ∨ (Q ∨ R)</td><td>Com o mesmo conectivo, os parênteses podem mudar de lugar.<span class="quando">Quando usar: Reagrupar (só quando os conectivos são iguais).</span></td></tr><tr><td>6</td><td><strong>Lei de De Morgan</strong></td><td class="cel-f">¬(P ∨ Q) ⇔ ¬P ∧ ¬Q<br>¬(P ∧ Q) ⇔ ¬P ∨ ¬Q</td><td>O “não” entra no parêntese e troca “e” por “ou”.<span class="quando">Quando usar: Há um ¬ antes de um parêntese.</span></td></tr><tr><td>7</td><td><strong>Lei distributiva</strong></td><td class="cel-f">P ∧ (Q ∨ R) ⇔ (P ∧ Q) ∨ (P ∧ R)<br>P ∨ (Q ∧ R) ⇔ (P ∨ Q) ∧ (P ∨ R)</td><td>Distribuir (ou colocar em evidência), como na matemática.<span class="quando">Quando usar: Há uma letra comum em dois parênteses.</span></td></tr><tr><td>8</td><td><strong>Lei da implicação</strong></td><td class="cel-f">P → Q ⇔ ¬P ∨ Q</td><td>“Se P, então Q” é o mesmo que “não P, ou Q”.<span class="quando">Quando usar: Tirar a seta →.</span></td></tr><tr><td>9</td><td><strong>Lei da equivalência</strong></td><td class="cel-f">P ↔ Q ⇔ (P → Q) ∧ (Q → P)</td><td>Mão dupla: vai e volta.<span class="quando">Quando usar: Tirar a seta dupla ↔.</span></td></tr><tr><td>10</td><td><strong>Lei contrapositiva</strong></td><td class="cel-f">P → Q ⇔ ¬Q → ¬P</td><td>Inverte a ordem e nega os dois.<span class="quando">Quando usar: Precisar virar um condicional.</span></td></tr><tr><td>11</td><td><strong>Lei da identidade</strong></td><td class="cel-f">P ∨ ¬P ⇔ 1<br>P ∨ 1 ⇔ 1<br>P ∨ 0 ⇔ P<br>P ∧ ¬P ⇔ 0<br>P ∧ 0 ⇔ 0<br>P ∧ 1 ⇔ P</td><td>1 é “sempre verdade” e 0 é “sempre falso”.<span class="quando">Quando usar: Aparecer 1, 0, ou uma letra junto da própria negação.</span></td></tr></tbody></table></div>
+          <p class="sub">A <strong>dupla negação</strong> é a lei 3. As fórmulas P ∨ ¬P ⇔ 1 e P ∧ ¬P ⇔ 0 também são chamadas de leis complementares.</p>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>São <strong>atalhos</strong>. Como na matemática, onde 2 × 3 é igual a 3 × 2. Na lógica também dá para trocar uma frase complicada por outra mais curtinha.</p>
+            <p>De Morgan: dizer “não é verdade que tenho bola <strong>e</strong> boneca” é o mesmo que “não tenho bola <strong>ou</strong> não tenho boneca”. O “não” entra e troca o “e” por “ou”.</p>
+          </div>
+          <details><summary>✏️ Desafio: que lei permite trocar ¬(P ∧ Q) por ¬P ∨ ¬Q?</summary><p>A <strong>lei de De Morgan</strong> (lei 6).</p></details>
+        </section>
+
+        <!-- simplificar -->
+        <section class="card topico" id="simplificar">
+          <span class="tag">Aulas 7 e 8 · Listas 1 e 2</span>
+          <h2>10. Simplificar e converter sentenças</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Simplificar</strong> é trocar uma fórmula por outra equivalente e menor. <strong>Converter</strong> é reescrevê-la com outros conectivos. As duas coisas usam o <strong>princípio da substituição</strong>: trocar uma parte por outra equivalente não muda o valor lógico.</p>
+            <p><strong>Receita</strong> (nem sempre precisa de todos os passos):</p>
+            <ol>
+              <li>Elimine ↔ com a lei da equivalência.</li>
+              <li>Elimine → com a lei da implicação.</li>
+              <li>Leve o ¬ para dentro (De Morgan) e apague ¬¬ (lei da negação).</li>
+              <li>Reorganize (comutativa e associativa) e use a distributiva quando houver letra em comum.</li>
+              <li>Enxugue com idempotente, absorção e identidade.</li>
+            </ol>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>É desembaraçar um fio: um nó de cada vez. Cada lei desfaz um tipo de nó, e no final a frase diz a mesma coisa, só que bem mais curta.</p>
+          </div>
+          <h3>🔁 Tabela de conversões</h3>
+          <div class="rolagem"><table class="texto"><thead><tr><th>De</th><th>Para</th><th>Leis usadas</th></tr></thead><tbody><tr><td class="cel-f">P → Q</td><td class="cel-f">¬P ∨ Q</td><td>Implicação</td></tr><tr><td class="cel-f">P → Q</td><td class="cel-f">¬Q → ¬P</td><td>Contrapositiva</td></tr><tr><td class="cel-f">P → Q</td><td class="cel-f">¬(P ∧ ¬Q)</td><td>Implicação e De Morgan</td></tr><tr><td class="cel-f">¬(P → Q)</td><td class="cel-f">P ∧ ¬Q</td><td>Implicação, De Morgan e negação</td></tr><tr><td class="cel-f">P ∨ Q</td><td class="cel-f">¬P → Q</td><td>Implicação e negação</td></tr><tr><td class="cel-f">P ∧ Q</td><td class="cel-f">¬(P → ¬Q)</td><td>Implicação, De Morgan e negação</td></tr><tr><td class="cel-f">P ∨ Q</td><td class="cel-f">¬(¬P ∧ ¬Q)</td><td>De Morgan e negação</td></tr><tr><td class="cel-f">P ∧ Q</td><td class="cel-f">¬(¬P ∨ ¬Q)</td><td>De Morgan e negação</td></tr><tr><td class="cel-f">P ↔ Q</td><td class="cel-f">(P → Q) ∧ (Q → P)</td><td>Equivalência</td></tr><tr><td class="cel-f">P ↔ Q</td><td class="cel-f">(P ∧ Q) ∨ (¬P ∧ ¬Q)</td><td>Equivalência, implicação e distributiva</td></tr><tr><td class="cel-f">¬(P ↔ Q)</td><td class="cel-f">P ⊻ Q</td><td>Disjunção exclusiva</td></tr></tbody></table></div>
+          <div class="bloco exemplo">
+            <h4>🍎 Convertendo uma frase</h4>
+            <p>“<strong>Se</strong> chove, <strong>então</strong> a rua molha.” (C → M)</p>
+            <ul>
+              <li>Com “ou”: “Não chove <strong>ou</strong> a rua molha.” (¬C ∨ M)</li>
+              <li>Contrapositiva: “Se a rua não molhou, então não choveu.” (¬M → ¬C)</li>
+              <li>Negação: “Chove <strong>e</strong> a rua não molha.” (C ∧ ¬M)</li>
+            </ul>
+          </div>
+          <h3>✂️ Simplificações passo a passo</h3>
+          <h4>Exemplo 1 — tirar a negação de fora</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">¬(¬P ∨ Q)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬¬P ∧ ¬Q</td><td>De Morgan</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∧ ¬Q</td><td>Negação</td></tr></tbody></table></div><h4>Exemplo 2 — letra em comum</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">(P ∧ Q) ∨ (P ∧ ¬Q)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∧ (Q ∨ ¬Q)</td><td>Distributiva</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∧ 1</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P</td><td>Identidade</td></tr></tbody></table></div><h4>Exemplo 3 — distribuir para simplificar</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">P ∨ (¬P ∧ Q)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(P ∨ ¬P) ∧ (P ∨ Q)</td><td>Distributiva</td></tr><tr><td class="cel-f">⇔</td><td class="formula">1 ∧ (P ∨ Q)</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∨ Q</td><td>Identidade</td></tr></tbody></table></div><h4>Exemplo 4 — com seta</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">¬(P → Q) ∨ (P ∧ Q)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬(¬P ∨ Q) ∨ (P ∧ Q)</td><td>Implicação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(P ∧ ¬Q) ∨ (P ∧ Q)</td><td>De Morgan e negação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∧ (¬Q ∨ Q)</td><td>Distributiva</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P ∧ 1</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">P</td><td>Identidade</td></tr></tbody></table></div><h4>Exemplo 5 — duas setas</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">(P → Q) ∧ (¬P → Q)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(¬P ∨ Q) ∧ (P ∨ Q)</td><td>Implicação e negação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(¬P ∧ P) ∨ Q</td><td>Distributiva</td></tr><tr><td class="cel-f">⇔</td><td class="formula">0 ∨ Q</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">Q</td><td>Identidade</td></tr></tbody></table></div>
+          <h3>🧩 Método dedutivo para ⇔ e ⇒</h3>
+          <p>Para provar <strong>P ⇔ Q</strong>, comece por um lado e aplique leis até chegar no outro. Para provar <strong>P ⇒ Q</strong>, monte P → Q e simplifique até chegar em <strong>1</strong> (tautologia).</p>
+          <h4>Provar uma equivalência: P → (Q → R) ⇔ (P ∧ Q) → R</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">P → (Q → R)</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬P ∨ (¬Q ∨ R)</td><td>Implicação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(¬P ∨ ¬Q) ∨ R</td><td>Associativa</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬(P ∧ Q) ∨ R</td><td>De Morgan</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(P ∧ Q) → R</td><td>Implicação</td></tr></tbody></table></div>
+          <h4>Provar uma implicação: P ∧ (P → Q) ⇒ Q (precisa chegar em 1)</h4><div class="rolagem"><table class="texto passo-a-passo"><tbody><tr><td></td><td class="formula">(P ∧ (P → Q)) → Q</td><td>Fórmula inicial</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(P ∧ (¬P ∨ Q)) → Q</td><td>Implicação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">((P ∧ ¬P) ∨ (P ∧ Q)) → Q</td><td>Distributiva</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(P ∧ Q) → Q</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬(P ∧ Q) ∨ Q</td><td>Implicação</td></tr><tr><td class="cel-f">⇔</td><td class="formula">(¬P ∨ ¬Q) ∨ Q</td><td>De Morgan</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬P ∨ (¬Q ∨ Q)</td><td>Associativa</td></tr><tr><td class="cel-f">⇔</td><td class="formula">¬P ∨ 1</td><td>Identidade</td></tr><tr><td class="cel-f">⇔</td><td class="formula">1</td><td>Identidade</td></tr></tbody></table></div>
+          <div class="bloco exemplo">
+            <h4>💡 Qual lei usar?</h4>
+            <div class="rolagem"><table class="texto"><thead><tr><th>Você viu…</th><th>Use</th></tr></thead><tbody><tr><td class="cel-f">→ ou ↔</td><td>Implicação ou equivalência</td></tr><tr><td class="cel-f">¬ antes de parêntese</td><td>De Morgan</td></tr><tr><td class="cel-f">¬¬</td><td>Negação</td></tr><tr><td>Letra repetida em dois parênteses</td><td>Distributiva</td></tr><tr><td>P sozinho e dentro de um parêntese</td><td>Absorção</td></tr><tr><td class="cel-f">P ∨ ¬P, P ∧ ¬P, 1 ou 0</td><td>Identidade</td></tr><tr><td class="cel-f">P ∧ P ou P ∨ P</td><td>Idempotente</td></tr></tbody></table></div>
+          </div>
+          <div class="bloco exemplo">
+            <h4>💻 Na programação</h4>
+            <p>As mesmas leis simplificam condições de um <code>if</code>. Com A: x &lt; y e B: z &lt; 1000, temos A ∧ ¬(A ∧ B) ⇔ A ∧ ¬B:</p>
+<pre>// antes
+if ((x &lt; y) and not ((x &lt; y) and (z &lt; 1000)))
+
+// depois (mesmo resultado)
+if ((x &lt; y) and (z &gt;= 1000))</pre>
+          </div>
+          <details><summary>✏️ Desafio 1: simplifique (P ∨ Q) ∧ ¬P</summary><p>(P ∧ ¬P) ∨ (Q ∧ ¬P) pela distributiva → 0 ∨ (Q ∧ ¬P) → <strong>¬P ∧ Q</strong>.</p></details>
+          <details><summary>✏️ Desafio 2: escreva P → (Q ∧ R) sem usar a seta</summary><p><strong>¬P ∨ (Q ∧ R)</strong>, pela lei da implicação.</p></details>
+          <details><summary>✏️ Desafio 3: simplifique ¬(¬P ∧ ¬Q)</summary><p>¬¬P ∨ ¬¬Q (De Morgan) → <strong>P ∨ Q</strong> (negação).</p></details>
+          <details><summary>✏️ Desafio 4: simplifique (P → Q) ∧ P</summary><p>(¬P ∨ Q) ∧ P → (¬P ∧ P) ∨ (Q ∧ P) → <strong>P ∧ Q</strong>.</p></details>
+        </section>
+
+        <!-- 9 -->
+        <section class="card topico" id="argumentos">
+          <span class="tag">Aula 8</span>
+          <h2>11. Argumentos e método dedutivo</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Um <strong>argumento</strong> é um conjunto de proposições chamadas <strong>premissas</strong> (P₁, P₂, …, Pₙ) das quais se afirma uma <strong>conclusão</strong> (Q). Escreve-se P₁, P₂, …, Pₙ ⊢ Q.</p>
+            <p>O argumento é <strong>válido</strong> quando, em toda situação em que todas as premissas são verdadeiras, a conclusão também é. Caso contrário, é um <strong>sofisma</strong> (ou falácia).</p>
+            <p>A fórmula (P₁ ∧ P₂ ∧ … ∧ Pₙ) → Q é chamada de <strong>condicional associada</strong> ao argumento. O caminho inverso também vale: de uma condicional desse tipo se lê o argumento P₁, …, Pₙ ⊢ Q.</p>
+            <p><strong>Validade por tabela-verdade:</strong> o argumento é válido se (P₁ ∧ P₂ ∧ … ∧ Pₙ) → Q for uma tautologia.</p>
+            <p>O <strong>método dedutivo</strong> demonstra a validade passo a passo, usando regras e equivalências já conhecidas, sem precisar de tabelas enormes.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>É como ser detetive. As <strong>premissas</strong> são as pistas e a <strong>conclusão</strong> é o que você descobre. Se as pistas obrigam a resposta a ser aquela, o raciocínio é válido.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>Pista 1: Se chove, o chão molha. (p → q)<br>Pista 2: Está chovendo. (p)<br>Conclusão: O chão está molhado. (q)</p>
+            <div data-tabela="((p → q) ∧ p) → q"></div>
+            <p>A última coluna só tem V: o argumento é <strong>válido</strong>.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🔄 Argumento e condicional associada</h4>
+            <p>Argumento: P → Q, ¬Q ⊢ ¬P<br>Condicional associada: ((P → Q) ∧ ¬Q) → ¬P</p>
+            <p>As premissas viram um grande “e” antes da seta; a conclusão fica depois dela.</p>
+          </div>
+          <details><summary>✏️ Desafio: “Se chove, o chão molha. O chão está molhado. Logo, choveu.” É válido?</summary><p><strong>Não.</strong> Alguém pode ter lavado o chão. É a falácia da afirmação do consequente: ((p → q) ∧ q) → p não é tautologia.</p></details>
+        </section>
+
+        <!-- 10 -->
+        <section class="card topico" id="inferencia">
+          <span class="tag">Aula 11</span>
+          <h2>12. Validade mediante regras de inferência</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>As <strong>regras de inferência</strong> são argumentos simples, cuja validade já está provada, usados como “peças” para demonstrar argumentos maiores.</p>
+          </div>
+          <div class="rolagem">
+            <table class="texto">
+              <thead><tr><th>Regra</th><th>Premissas</th><th>Conclusão</th></tr></thead>
+              <tbody>
+                <tr><td>Adição (AD)</td><td>p</td><td class="cel-f">p ∨ q</td></tr>
+                <tr><td>Simplificação (SIMP)</td><td class="cel-f">p ∧ q</td><td>p</td></tr>
+                <tr><td>Conjunção (CONJ)</td><td>p, &nbsp; q</td><td class="cel-f">p ∧ q</td></tr>
+                <tr><td>Absorção (ABS)</td><td class="cel-f">p → q</td><td class="cel-f">p → (p ∧ q)</td></tr>
+                <tr><td><strong>Modus Ponens (MP)</strong></td><td class="cel-f">p → q, &nbsp; p</td><td>q</td></tr>
+                <tr><td><strong>Modus Tollens (MT)</strong></td><td class="cel-f">p → q, &nbsp; ¬q</td><td class="cel-f">¬p</td></tr>
+                <tr><td>Silogismo Disjuntivo (SD)</td><td class="cel-f">p ∨ q, &nbsp; ¬p</td><td>q</td></tr>
+                <tr><td>Silogismo Hipotético (SH)</td><td class="cel-f">p → q, &nbsp; q → r</td><td class="cel-f">p → r</td></tr>
+                <tr><td>Dilema Construtivo (DC)</td><td class="cel-f">p → q, &nbsp; r → s, &nbsp; p ∨ r</td><td class="cel-f">q ∨ s</td></tr>
+                <tr><td>Dilema Destrutivo (DD)</td><td class="cel-f">p → q, &nbsp; r → s, &nbsp; ¬q ∨ ¬s</td><td class="cel-f">¬p ∨ ¬r</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>São peças de montar. Cada peça é uma jogada permitida. Juntando as peças certas, você sai das pistas e chega na resposta.</p>
+            <p><strong>Modus Ponens:</strong> se tem fumaça quando há fogo, e há fogo, então tem fumaça.<br>
+            <strong>Modus Tollens:</strong> se tem fumaça quando há fogo, e não tem fumaça, então não há fogo.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: p → q, q → r, p ⊢ r</h4>
+            <div class="rolagem"><table class="texto">
+              <thead><tr><th>Passo</th><th>Fórmula</th><th>Justificativa</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="cel-f">p → q</td><td>Premissa</td></tr>
+                <tr><td>2</td><td class="cel-f">q → r</td><td>Premissa</td></tr>
+                <tr><td>3</td><td>p</td><td>Premissa</td></tr>
+                <tr><td>4</td><td class="cel-f">p → r</td><td>SH (1, 2)</td></tr>
+                <tr><td>5</td><td><strong>r</strong></td><td>MP (4, 3)</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <h3>🔎 Como descobrir a regra</h3>
+          <div class="rolagem"><table class="texto"><thead><tr><th>Você tem…</th><th>Pode concluir com</th></tr></thead><tbody><tr><td>Um condicional e o antecedente dele</td><td>Modus Ponens</td></tr><tr><td>Um condicional e a negação do consequente</td><td>Modus Tollens</td></tr><tr><td>Dois condicionais “em corrente”</td><td>Silogismo Hipotético</td></tr><tr><td>Um “ou” e a negação de um lado</td><td>Silogismo Disjuntivo</td></tr><tr><td>Um “e”</td><td>Simplificação</td></tr><tr><td>Duas linhas soltas</td><td>Conjunção</td></tr><tr><td>Uma linha, e a conclusão tem um “ou” a mais</td><td>Adição</td></tr><tr><td>Dois condicionais e um “ou”</td><td>Dilema Construtivo ou Destrutivo</td></tr></tbody></table></div>
+          <p>Quando as premissas forem frases ou contas (como x = y), troque cada uma por uma letra antes de procurar a regra.</p>
+          <details><summary>✏️ Desafio: de p ∨ q e ¬p, o que se conclui?</summary><p><strong>q</strong>, pelo Silogismo Disjuntivo.</p></details>
+        </section>
+
+        <!-- 11 -->
+        <section class="card topico" id="inferencia-equivalencia">
+          <span class="tag">Aula 12</span>
+          <h2>13. Validade com regras de inferência e equivalências</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Às vezes as regras de inferência sozinhas não bastam. Então usamos o <strong>princípio da substituição</strong>: qualquer proposição (ou parte dela) pode ser trocada por outra <a href="#algebra">equivalente</a>, como contrapositiva, De Morgan ou a lei do condicional.</p>
+            <p>Diferença importante: a <strong>inferência</strong> vale só em um sentido e se aplica à linha inteira; a <strong>equivalência</strong> vale nos dois sentidos e pode ser aplicada também em partes da fórmula.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Quando a peça não encaixa, você vira a peça de lado. Ela continua sendo a mesma, só que agora encaixa.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: p → q, r ∨ ¬q, ¬r ⊢ ¬p</h4>
+            <div class="rolagem"><table class="texto">
+              <thead><tr><th>Passo</th><th>Fórmula</th><th>Justificativa</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="cel-f">p → q</td><td>Premissa</td></tr>
+                <tr><td>2</td><td class="cel-f">r ∨ ¬q</td><td>Premissa</td></tr>
+                <tr><td>3</td><td class="cel-f">¬r</td><td>Premissa</td></tr>
+                <tr><td>4</td><td class="cel-f">¬q</td><td>SD (2, 3)</td></tr>
+                <tr><td>5</td><td class="cel-f">¬q → ¬p</td><td>Contrapositiva (1)</td></tr>
+                <tr><td>6</td><td class="cel-f"><strong>¬p</strong></td><td>MP (5, 4)</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <details><summary>✏️ Desafio: prove ¬(p ∨ q) ⊢ ¬p</summary><p>1. ¬(p ∨ q) (premissa) → 2. ¬p ∧ ¬q (De Morgan) → 3. <strong>¬p</strong> (Simplificação).</p></details>
+        </section>
+
+        <!-- 12 -->
+        <section class="card topico" id="demonstracoes">
+          <span class="tag">Aulas 13 e 14</span>
+          <h2>14. Demonstração condicional e demonstração indireta</h2>
+          <div class="bloco formal">
+            <h4>📘 Demonstração condicional</h4>
+            <p>Usada quando a conclusão é um condicional A → B. Acrescentamos A como <strong>premissa provisória</strong> e deduzimos B.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Você quer provar “se A, então B”. Então brinca de faz de conta: “vamos fingir que A aconteceu”. Se você conseguir chegar em B, provou.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: ¬p ∨ q, ¬q ∨ r ⊢ p → r</h4>
+            <div class="rolagem"><table class="texto">
+              <thead><tr><th>Passo</th><th>Fórmula</th><th>Justificativa</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="cel-f">¬p ∨ q</td><td>Premissa</td></tr>
+                <tr><td>2</td><td class="cel-f">¬q ∨ r</td><td>Premissa</td></tr>
+                <tr><td>3</td><td>p</td><td>Premissa provisória</td></tr>
+                <tr><td>4</td><td>q</td><td>SD (1, 3)</td></tr>
+                <tr><td>5</td><td><strong>r</strong></td><td class="cel-f">SD (2, 4) — logo, p → r</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="bloco formal">
+            <h4>📘 Demonstração indireta (por absurdo)</h4>
+            <p>Acrescentamos a <strong>negação da conclusão</strong> como premissa provisória e deduzimos uma <strong>contradição</strong> (algo como r ∧ ¬r). Como a contradição é impossível, a conclusão tem de ser verdadeira.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>“Vamos fingir que a resposta está errada.” Se isso causar uma confusão impossível (a porta aberta e fechada ao mesmo tempo), então a resposta estava certa.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: p → q, q → r, ¬r ⊢ ¬p</h4>
+            <div class="rolagem"><table class="texto">
+              <thead><tr><th>Passo</th><th>Fórmula</th><th>Justificativa</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="cel-f">p → q</td><td>Premissa</td></tr>
+                <tr><td>2</td><td class="cel-f">q → r</td><td>Premissa</td></tr>
+                <tr><td>3</td><td class="cel-f">¬r</td><td>Premissa</td></tr>
+                <tr><td>4</td><td>p</td><td>Negação da conclusão</td></tr>
+                <tr><td>5</td><td>q</td><td>MP (1, 4)</td></tr>
+                <tr><td>6</td><td>r</td><td>MP (2, 5)</td></tr>
+                <tr><td>7</td><td class="cel-f"><strong>r ∧ ¬r</strong></td><td class="cel-f">CONJ (6, 3): absurdo! Logo, ¬p</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <details><summary>✏️ Desafio: para provar “p → s” por demonstração condicional, qual premissa provisória usar?</summary><p>A premissa provisória é <strong>p</strong>, e o objetivo passa a ser chegar em s.</p></details>
+        </section>
+
+        <!-- 13 -->
+        <section class="card topico" id="sentencas">
+          <span class="tag">Aulas 14 e 15</span>
+          <h2>15. Sentenças abertas e operações sobre elas</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Sentença aberta</strong> P(x) é uma expressão com variável que se torna proposição quando a variável recebe um valor de um <strong>conjunto universo</strong> A. Os valores que a tornam verdadeira formam o <strong>conjunto-verdade</strong> V<sub>P</sub>.</p>
+            <p>Pode haver mais de uma variável, como r(x, y): “x é divisível por y”. Palavras como “ele” e “ela” também funcionam como variáveis. ℕ indica os números naturais e ℝ os reais.</p>
+            <p>As operações lógicas viram operações entre conjuntos:</p>
+          </div>
+          <div class="rolagem">
+            <table class="texto">
+              <thead><tr><th>Operação lógica</th><th>Conjunto-verdade</th></tr></thead>
+              <tbody>
+                <tr><td class="cel-f">P(x) ∧ Q(x)</td><td>Interseção: V<sub>P</sub> ∩ V<sub>Q</sub></td></tr>
+                <tr><td class="cel-f">P(x) ∨ Q(x)</td><td>União: V<sub>P</sub> ∪ V<sub>Q</sub></td></tr>
+                <tr><td class="cel-f">¬P(x)</td><td>Complementar: A − V<sub>P</sub></td></tr>
+                <tr><td class="cel-f">P(x) → Q(x)</td><td>(A − V<sub>P</sub>) ∪ V<sub>Q</sub></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>É uma frase com um espaço em branco: “___ é uma fruta”. Enquanto está vazio, não dá para saber se é verdade. Se colocar “banana”, é verdade; se colocar “cadeira”, é mentira.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>Universo A = {1, 2, 3, 4, 5, 6}. P(x): “x é par”. Q(x): “x &gt; 3”.</p>
+            <ul>
+              <li>V<sub>P</sub> = {2, 4, 6} &nbsp; V<sub>Q</sub> = {4, 5, 6}</li>
+              <li>P e Q: {4, 6}</li>
+              <li>P ou Q: {2, 4, 5, 6}</li>
+              <li>não P: {1, 3, 5}</li>
+            </ul>
+          </div>
+          <details><summary>✏️ Desafio: no mesmo universo, qual é o conjunto-verdade de P(x) → Q(x)?</summary><p>(A − V<sub>P</sub>) ∪ V<sub>Q</sub> = {1, 3, 5} ∪ {4, 5, 6} = <strong>{1, 3, 4, 5, 6}</strong>.</p></details>
+        </section>
+
+        <!-- 14 -->
+        <section class="card topico" id="quantificadores">
+          <span class="tag">Aulas 14 e 15</span>
+          <h2>16. Quantificadores</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Quantificadores transformam uma sentença aberta em proposição:</p>
+            <ul>
+              <li><strong>Universal (∀):</strong> “para todo”. (∀x ∈ A) P(x) é V quando <em>todos</em> os elementos satisfazem P.</li>
+              <li><strong>Existencial (∃):</strong> “existe ao menos um”. (∃x ∈ A) P(x) é V quando <em>algum</em> elemento satisfaz P.</li>
+              <li><strong>Existência e unicidade (∃!):</strong> “existe exatamente um”.</li>
+            </ul>
+            <p><strong>Negação:</strong> ¬(∀x) P(x) ⇔ (∃x) ¬P(x) &nbsp;·&nbsp; ¬(∃x) P(x) ⇔ (∀x) ¬P(x)</p>
+            <p><strong>¬∃</strong> lê-se “não existe”. Ao negar, troque também a comparação: ¬(∀x ∈ ℝ)(x² − 6x + 8 &lt; 0) ⇔ (∃x ∈ ℝ)(x² − 6x + 8 ≥ 0).</p>
+            <p><strong>Mais de uma variável:</strong> a ordem de ∀ e ∃ muda o sentido. Quantificadores iguais podem trocar de lugar; diferentes, em geral, não.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>∀ é o “<strong>todo mundo</strong>”. ∃ é o “<strong>pelo menos alguém</strong>”. Para mostrar que “todo mundo gosta de brócolis” é mentira, basta achar uma única pessoa que não gosta.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplos nos números naturais</h4>
+            <ul>
+              <li>(∀x) x + 1 &gt; x → <strong>V</strong></li>
+              <li>(∀x) x é par → <strong>F</strong> (o 3 não é)</li>
+              <li>(∃x) x é par → <strong>V</strong> (o 2 é)</li>
+              <li>(∃!x) x + 2 = 5 → <strong>V</strong> (só o 3)</li>
+              <li>(∀x)(∃y) y &gt; x → <strong>V</strong>: para cada número existe um maior.</li>
+              <li>(∃y)(∀x) y &gt; x → <strong>F</strong>: não existe um número maior que todos.</li>
+            </ul>
+          </div>
+          <details><summary>✏️ Desafio: negue “todo aluno estudou”</summary><p>“<strong>Existe</strong> (pelo menos um) aluno que <strong>não</strong> estudou.” Cuidado: não é “nenhum aluno estudou”.</p></details>
+        </section>
+
+        <!-- 15 -->
+        <section class="card topico" id="predicados">
+          <span class="tag">Ementa</span>
+          <h2>17. Lógica de predicados e validade</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>A lógica de predicados amplia a lógica proposicional: ela olha para <strong>dentro</strong> da frase. Um <strong>predicado</strong> descreve uma propriedade ou relação: H(x) “x é humano”, G(x, y) “x gosta de y”. Combinando predicados, variáveis e quantificadores, é possível analisar argumentos que a lógica proposicional não alcança.</p>
+            <p>Duas regras básicas: <strong>particularização universal</strong> (o que vale para todos vale para um indivíduo) e <strong>generalização existencial</strong> (se vale para um indivíduo, existe alguém para quem vale).</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>O predicado é uma <strong>etiqueta</strong> que a gente cola em alguém: “é gato”, “é rápido”. Depois dá para raciocinar com as etiquetas.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo clássico</h4>
+            <p>Todo humano é mortal: (∀x)(H(x) → M(x))<br>Sócrates é humano: H(s)<br>Logo, Sócrates é mortal: M(s)</p>
+            <p>Primeiro particularizamos: H(s) → M(s). Depois, Modus Ponens com H(s) dá M(s). ✅ Argumento válido.</p>
+          </div>
+          <details><summary>✏️ Desafio: como escrever “todo gato é um animal”?</summary><p>(∀x)(G(x) → A(x))</p></details>
+        </section>
+
+        <!-- 16 -->
+        <section class="card topico" id="prolog">
+          <span class="tag">Aula 15</span>
+          <h2>18. Programação em lógica (Prolog)</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Prolog</strong> é uma linguagem de programação em lógica, baseada em lógica de predicados. Em vez de descrever o passo a passo, o programador declara <strong>fatos</strong> e <strong>regras</strong> e faz <strong>consultas</strong>; o interpretador procura respostas por inferência. É usada em sistemas baseados em regras e em inteligência artificial.</p>
+            <ul>
+              <li><code>,</code> significa “e” &nbsp;·&nbsp; <code>;</code> significa “ou” &nbsp;·&nbsp; <code>:-</code> significa “se”.</li>
+              <li><code>\+</code> é a negação por falha: é verdadeiro quando não se consegue provar.</li>
+              <li>Nomes com maiúscula são variáveis; com minúscula, constantes. Toda cláusula termina com ponto.</li>
+            </ul>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>Você conta coisas para o computador (“Mingau é um gato”), ensina uma regra (“todo gato é um animal”) e depois pergunta (“Mingau é um animal?”). Ele pensa e responde!</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+<pre>% Fatos
+gato(mingau).
+gato(frajola).
+cachorro(rex).
+
+% Regras
+animal(X) :- gato(X).
+animal(X) :- cachorro(X).
+
+% Consultas
+?- animal(mingau).     % true
+?- gato(rex).          % false
+?- gato(Quem).         % Quem = mingau ; Quem = frajola</pre>
+            <p>Para testar no navegador, use o <a href="https://swish.swi-prolog.org/" target="_blank" rel="noopener">SWISH (SWI-Prolog online)</a>.</p>
+          </div>
+          <details><summary>✏️ Desafio: o que significa avo(X, Z) :- pai(X, Y), pai(Y, Z).</summary><p>“X é avô de Z <strong>se</strong> X é pai de Y <strong>e</strong> Y é pai de Z.”</p></details>
+        </section>
+
+        <!-- 17 -->
+        <section class="card topico" id="circuitos">
+          <span class="tag">Aula 16</span>
+          <h2>19. Circuitos de chaveamento e portas lógicas</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p>Em um circuito de chaveamento, cada interruptor é uma proposição: <strong>fechado = 1 (V)</strong> e <strong>aberto = 0 (F)</strong>. Chaves em <strong>série</strong> representam a conjunção (∧); chaves em <strong>paralelo</strong> representam a disjunção (∨). Nos circuitos eletrônicos, as <strong>portas lógicas</strong> realizam essas operações.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>A eletricidade é um carrinho que quer chegar até a lâmpada. Em <strong>série</strong> há duas pontes uma depois da outra: as duas precisam estar abaixadas. Em <strong>paralelo</strong> há dois caminhos: basta uma ponte estar abaixada.</p>
+          </div>
+
+          <h3>💡 Brinque com os interruptores</h3>
+          <div class="entrada">
+            <button type="button" id="chave-p" aria-pressed="false">Chave p: desligada</button>
+            <button type="button" id="chave-q" aria-pressed="false">Chave q: desligada</button>
+          </div>
+          <div class="circuitos" style="margin-top:12px">
+            <figure>
+              <svg viewBox="0 0 240 110" role="img" aria-label="Circuito em série">
+                <g fill="none" stroke="#5b6678" stroke-width="3">
+                  <path d="M10 70H50M90 70H130M170 70H200"/>
+                  <line class="lamina-p" x1="50" y1="70" x2="90" y2="70"/>
+                  <line class="lamina-q" x1="130" y1="70" x2="170" y2="70"/>
+                </g>
+                <g fill="#5b6678"><circle cx="50" cy="70" r="4"/><circle cx="90" cy="70" r="4"/><circle cx="130" cy="70" r="4"/><circle cx="170" cy="70" r="4"/></g>
+                <circle id="lampada-serie" cx="215" cy="70" r="16" fill="#d5dbe5" stroke="#5b6678" stroke-width="2"/>
+                <g font-size="14" fill="#1c2433" text-anchor="middle"><text x="70" y="98">p</text><text x="150" y="98">q</text></g>
+              </svg>
+              <figcaption><strong>Série = p ∧ q</strong><br><span id="texto-serie"></span></figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 240 110" role="img" aria-label="Circuito em paralelo">
+                <g fill="none" stroke="#5b6678" stroke-width="3">
+                  <path d="M10 55H50V30H90M130 30H170V55H200M50 55V80H90M130 80H170V55"/>
+                  <line class="lamina-p" x1="90" y1="30" x2="130" y2="30"/>
+                  <line class="lamina-q" x1="90" y1="80" x2="130" y2="80"/>
+                </g>
+                <g fill="#5b6678"><circle cx="90" cy="30" r="4"/><circle cx="130" cy="30" r="4"/><circle cx="90" cy="80" r="4"/><circle cx="130" cy="80" r="4"/></g>
+                <circle id="lampada-paralelo" cx="215" cy="55" r="16" fill="#d5dbe5" stroke="#5b6678" stroke-width="2"/>
+                <g font-size="14" fill="#1c2433" text-anchor="middle"><text x="110" y="18">p</text><text x="110" y="104">q</text></g>
+              </svg>
+              <figcaption><strong>Paralelo = p ∨ q</strong><br><span id="texto-paralelo"></span></figcaption>
+            </figure>
+          </div>
+
+          <h3>Portas lógicas (0 = desligado, 1 = ligado)</h3>
+          <div class="rolagem">
+            <table>
+              <thead><tr><th>p</th><th>q</th><th>NOT p</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo do dia a dia</h4>
+            <p>O alarme de um carro toca se a porta está aberta <strong>e</strong> o alarme está ativado: é uma porta <strong>AND</strong>. A luz interna acende se a porta do motorista <strong>ou</strong> a do passageiro abrir: porta <strong>OR</strong>.</p>
+          </div>
+          <details><summary>✏️ Desafio: que circuito representa p ∧ (q ∨ r)?</summary><p>A chave <strong>p em série</strong> com um bloco em que <strong>q e r estão em paralelo</strong>.</p></details>
+        </section>
+
+        <!-- 18 -->
+        <section class="card topico" id="nand-nor">
+          <span class="tag">Lista 2</span>
+          <h2>20. Conectivos NAND (↑) e NOR (↓)</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <p><strong>Negação disjunta (↑, NAND):</strong> p ↑ q ⇔ ¬p ∨ ¬q. Só é falsa quando p e q são verdadeiras.</p>
+            <p><strong>Negação conjunta (↓, NOR):</strong> p ↓ q ⇔ ¬p ∧ ¬q. Só é verdadeira quando p e q são falsas.</p>
+            <p>São os <strong>conectivos de Sheffer</strong>: usando apenas um deles dá para escrever ¬, ∧, ∨ e, portanto, qualquer fórmula. Ambos são <strong>comutativos</strong>: p ↑ q ⇔ q ↑ p e p ↓ q ⇔ q ↓ p.</p>
+          </div>
+          <div class="tabelas"><div data-tabela="p ↑ q"></div><div data-tabela="p ↓ q"></div></div>
+          <div class="rolagem">
+            <table class="texto">
+              <thead><tr><th>Queremos</th><th>Só com ↑</th><th>Só com ↓</th></tr></thead>
+              <tbody>
+                <tr><td class="cel-f">¬p</td><td class="cel-f">p ↑ p</td><td class="cel-f">p ↓ p</td></tr>
+                <tr><td class="cel-f">p ∧ q</td><td class="cel-f">(p ↑ q) ↑ (p ↑ q)</td><td class="cel-f">(p ↓ p) ↓ (q ↓ q)</td></tr>
+                <tr><td class="cel-f">p ∨ q</td><td class="cel-f">(p ↑ p) ↑ (q ↑ q)</td><td class="cel-f">(p ↓ q) ↓ (p ↓ q)</td></tr>
+                <tr><td class="cel-f">p → q</td><td class="cel-f">p ↑ (q ↑ q)</td><td class="cel-f">((p ↓ p) ↓ q) ↓ ((p ↓ p) ↓ q)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p><strong>NAND</strong> é “não os dois juntos”. <strong>NOR</strong> é “nem um, nem outro”. É como ter um único tipo de pecinha e conseguir montar qualquer brinquedo com ela.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo</h4>
+            <p>“<strong>Nem</strong> chove <strong>nem</strong> faz frio” é chove ↓ faz frio.</p>
+          </div>
+          <details><summary>✏️ Desafio: quanto vale V ↑ F?</summary><p><strong>V</strong>, pois não são os dois verdadeiros.</p></details>
+        </section>
+
+        <!-- 19 -->
+        <section class="card topico" id="formas-normais">
+          <span class="tag">Lista 2</span>
+          <h2>21. Formas normais e dualidade</h2>
+          <div class="bloco formal">
+            <h4>📘 Explicação formal</h4>
+            <ul>
+              <li><strong>Forma normal (FN):</strong> usa no máximo os conectivos ¬, ∧ e ∨.</li>
+              <li><strong>FNC (conjuntiva):</strong> um “E” de grupos com “OU”. Ex.: (¬p ∨ q) ∧ (r ∨ s). A negação fica só nas letras.</li>
+              <li><strong>FND (disjuntiva):</strong> um “OU” de grupos com “E”. Ex.: (p ∧ ¬q) ∨ (r ∧ s).</li>
+            </ul>
+            <p><strong>Para conferir se está na FNC:</strong> só há ¬, ∧ e ∨; o ¬ aparece apenas colado em letras (sem ¬¬ e sem ¬ antes de parêntese); e nenhum ∨ tem um ∧ dentro dele. Na <strong>FND</strong> é o contrário: nenhum ∧ tem um ∨ dentro dele. Uma única letra, um único “ou” ou um único “e” já contam.</p>
+            <p>Para chegar lá: (1) troque → e ↔ usando ¬, ∧ e ∨; (2) leve as negações para dentro com De Morgan e dupla negação; (3) aplique a distributiva.</p>
+            <p><strong>Dualidade:</strong> o dual de uma fórmula (só com ¬, ∧, ∨) troca ∧ por ∨, e a constante 1 por 0. Se P ⇔ Q, então os duais também são equivalentes.</p>
+          </div>
+          <div class="bloco crianca">
+            <h4>🧒 Explicando para uma criança</h4>
+            <p>É arrumar o armário: sempre do mesmo jeito, com as peças em caixinhas. Na FNC você precisa cumprir <strong>todas</strong> as caixinhas; na FND basta cumprir <strong>uma</strong>.</p>
+          </div>
+          <div class="bloco exemplo">
+            <h4>🍎 Exemplo: formas normais de (¬p ∨ q) → r</h4>
+            <ul>
+              <li>⇔ ¬(¬p ∨ q) ∨ r &nbsp;(condicional)</li>
+              <li>⇔ (p ∧ ¬q) ∨ r &nbsp;(De Morgan) — esta é a <strong>FND</strong></li>
+              <li>⇔ (p ∨ r) ∧ (¬q ∨ r) &nbsp;(distributiva) — esta é a <strong>FNC</strong></li>
+            </ul>
+          </div>
+          <details><summary>✏️ Desafio: qual é o dual de p ∧ (p ∨ q) ⇔ p?</summary><p>p ∨ (p ∧ q) ⇔ p</p></details>
+        </section>
+
+        <!-- 20 -->
+        <section class="card topico" id="revisao">
+          <span class="tag">Aulas 9, 17 e 19</span>
+          <h2>22. Revisão e exercícios</h2>
+          <p>Tente responder antes de abrir a resposta. Para treinar mais, veja as <a href="listas.html">listas de exercícios resolvidas</a>.</p>
+          <details><summary>1. Qual o valor de p → q quando p é falso?</summary><p>Verdadeiro, qualquer que seja q.</p></details>
+          <details><summary>2. Negue: “João estuda e trabalha”.</summary><p>“João não estuda ou não trabalha” (De Morgan).</p></details>
+          <details><summary>3. Negue: “Se chove, então levo guarda-chuva”.</summary><p>“Chove e não levo guarda-chuva”: ¬(p → q) ⇔ p ∧ ¬q.</p></details>
+          <details><summary>4. (p → q) ↔ (¬p ∨ q) é tautologia?</summary><p>Sim, pois as duas partes são equivalentes.</p></details>
+          <details><summary>5. De p → q e ¬q, o que se conclui?</summary><p>¬p, pelo Modus Tollens.</p></details>
+          <details><summary>6. Negue: “Existe um número primo par”.</summary><p>“Todo número primo não é par” (ou seja, nenhum primo é par). A frase original é verdadeira, por causa do 2.</p></details>
+        </section>
+
+        <!-- Gerador -->
+        <section class="card topico destaque" id="gerador">
+          <span class="tag">Ferramenta</span>
+          <h2>🧮 Gerador de tabela-verdade</h2>
+          <p>Escreva uma fórmula com as letras p, q, r, s, t, u. Ele monta a tabela e diz se é tautologia, contradição ou contingência.</p>
+          <form id="form-tabela" class="entrada">
+            <input id="formula" type="text" value="(p → q) ∧ p → q" aria-label="Fórmula lógica" autocomplete="off" spellcheck="false">
+            <button class="principal" type="submit">Gerar tabela</button>
+          </form>
+          <div class="simbolos" id="simbolos">
+            <button type="button">¬</button><button type="button">∧</button><button type="button">∨</button><button type="button">⊻</button><button type="button">↑</button><button type="button">↓</button><button type="button">→</button><button type="button">↔</button><button type="button">(</button><button type="button">)</button><button type="button">p</button><button type="button">q</button><button type="button">r</button>
+          </div>
+          <p class="resultado" id="classe" aria-live="polite"></p>
+          <div id="saida"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>Trabalho acadêmico de Lógica Matemática · Victor Rafael de Oliveira Dias · Fatec Cotia · 2026</footer>
+
+  <script src="assets/logica.js"></script>
+  <script src="assets/estudos.js"></script>
+  <script src="assets/imprimir.js"></script>
+</body>
+</html>

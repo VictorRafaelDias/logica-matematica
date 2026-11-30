@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lógica Matemática | Tabelas-verdade e conectivos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-parte="Tabelas-verdade">
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a class="marca" href="index.html"><span>∧</span>Lógica Matemática</a>
+      <nav>
+        <a href="index.html">Início</a>
+        <a href="estudos.html" aria-current="page">Estudos</a>
+        <a href="mapa-mental.html">Mapa Mental</a>
+        <a href="fatec.html">Fatec Cotia</a>
+        <a href="sobre.html">Sobre mim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>📊 Tabelas-verdade e conectivos</h1>
+      <p>A cola da disciplina em um só lugar: os conectivos, todas as tabelas-verdade, as leis principais e um gerador para qualquer fórmula.</p>
+      <div class="barra">
+        <div class="subabas">
+          <a href="estudos.html">📘 Conteúdo</a>
+          <a href="listas.html">📝 Listas resolvidas</a>
+          <a href="tabelas.html" aria-current="page">📊 Tabelas-verdade</a>
+        </div>
+        <a class="baixar" href="pdf/tabelas.pdf" download="Logica-Matematica-Tabelas.pdf" title="Baixar as Tabelas-verdade em PDF" aria-label="Baixar as Tabelas-verdade em PDF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></a>
+      </div>
+    </section>
+
+    <h2>🔗 Todos os conectivos</h2>
+    <div class="card rolagem">
+      <table class="texto">
+        <thead><tr><th>Símbolo</th><th>Nome</th><th>Leitura</th><th>Regra para lembrar</th></tr></thead>
+        <tbody>
+          <tr><td class="cel-f"><a href="#negacao">¬p</a></td><td>Negação</td><td>não p</td><td>Inverte o valor</td></tr>
+          <tr><td class="cel-f"><a href="#conjuncao">p ∧ q</a></td><td>Conjunção</td><td>p e q</td><td><strong>V</strong> só se os dois forem V</td></tr>
+          <tr><td class="cel-f"><a href="#disjuncao">p ∨ q</a></td><td>Disjunção</td><td>p ou q</td><td><strong>F</strong> só se os dois forem F</td></tr>
+          <tr><td class="cel-f"><a href="#exclusiva">p ⊻ q</a></td><td>Disjunção exclusiva</td><td>ou p, ou q</td><td><strong>V</strong> se os valores forem diferentes</td></tr>
+          <tr><td class="cel-f"><a href="#condicional">p → q</a></td><td>Condicional</td><td>se p, então q</td><td class="cel-f"><strong>F</strong> só no caso V → F</td></tr>
+          <tr><td class="cel-f"><a href="#bicondicional">p ↔ q</a></td><td>Bicondicional</td><td>p se, e somente se, q</td><td><strong>V</strong> se os valores forem iguais</td></tr>
+          <tr><td class="cel-f"><a href="#nand">p ↑ q</a></td><td>NAND (negação disjunta)</td><td>não p ou não q</td><td><strong>F</strong> só se os dois forem V</td></tr>
+          <tr><td class="cel-f"><a href="#nor">p ↓ q</a></td><td>NOR (negação conjunta)</td><td>nem p, nem q</td><td><strong>V</strong> só se os dois forem F</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>🧾 Tabelão: tudo junto</h2>
+    <div class="card rolagem">
+      <table>
+        <thead><tr><th>p</th><th>q</th><th>¬p</th><th>¬q</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊻ q</th><th>p → q</th><th>p ↔ q</th><th>p ↑ q</th><th>p ↓ q</th></tr></thead>
+        <tbody>
+          <tr><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+          <tr><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="f">F</td></tr>
+          <tr><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="v">V</td><td class="f">F</td></tr>
+          <tr><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>📌 Um conectivo por vez</h2>
+    <div class="grade compacta">
+      <article class="card" id="negacao"><h3>¬ Negação</h3><div class="rolagem" data-tabela="¬p"></div><p>“<strong>Não</strong> está chovendo.”</p></article>
+      <article class="card" id="conjuncao"><h3>∧ Conjunção (e)</h3><div data-tabela="p ∧ q"></div><p>“Estudo <strong>e</strong> trabalho.”</p></article>
+      <article class="card" id="disjuncao"><h3>∨ Disjunção (ou)</h3><div data-tabela="p ∨ q"></div><p>“Pago com cartão <strong>ou</strong> dinheiro.”</p></article>
+      <article class="card" id="exclusiva"><h3>⊻ Disjunção exclusiva</h3><div data-tabela="p ⊻ q"></div><p>“<strong>Ou</strong> vou de ônibus, <strong>ou</strong> vou de trem.”</p></article>
+      <article class="card" id="condicional"><h3>→ Condicional</h3><div data-tabela="p → q"></div><p>“<strong>Se</strong> chover, <strong>então</strong> a rua molha.”</p></article>
+      <article class="card" id="bicondicional"><h3>↔ Bicondicional</h3><div data-tabela="p ↔ q"></div><p>“Passo <strong>se, e somente se</strong>, tiro a média.”</p></article>
+      <article class="card" id="nand"><h3>↑ NAND</h3><div data-tabela="p ↑ q"></div><p>Equivale a ¬(p ∧ q).</p></article>
+      <article class="card" id="nor"><h3>↓ NOR</h3><div data-tabela="p ↓ q"></div><p>“<strong>Nem</strong> chove, <strong>nem</strong> faz frio.” Equivale a ¬(p ∨ q).</p></article>
+    </div>
+
+    <h2>🧱 Como montar uma tabela</h2>
+    <div class="grade">
+      <article class="card">
+        <h3>Passo a passo</h3>
+        <ol>
+          <li>Número de linhas: <strong>2ⁿ</strong> (n = quantidade de proposições).</li>
+          <li>Resolva primeiro os parênteses.</li>
+          <li>Precedência: <strong>¬, ∧, ∨, →, ↔</strong>.</li>
+          <li>A última coluna é o resultado.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>Base para 3 proposições (8 linhas)</h3>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>p</th><th>q</th><th>r</th></tr></thead>
+            <tbody>
+              <tr><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+              <tr><td class="v">V</td><td class="v">V</td><td class="f">F</td></tr>
+              <tr><td class="v">V</td><td class="f">F</td><td class="v">V</td></tr>
+              <tr><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+              <tr><td class="f">F</td><td class="v">V</td><td class="v">V</td></tr>
+              <tr><td class="f">F</td><td class="v">V</td><td class="f">F</td></tr>
+              <tr><td class="f">F</td><td class="f">F</td><td class="v">V</td></tr>
+              <tr><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <h2>🎯 Tautologia, contradição e contingência</h2>
+    <div class="grade-tabelas">
+      <article class="card"><h3>Tautologia (só V)</h3><div data-tabela="p ∨ ¬p"></div></article>
+      <article class="card"><h3>Contradição (só F)</h3><div data-tabela="p ∧ ¬p"></div></article>
+      <article class="card"><h3>Contingência (V e F)</h3><div data-tabela="p → ¬p"></div></article>
+    </div>
+
+    <h2 id="leis">⚖️ As 11 leis, com tabela-verdade</h2>
+    <p class="sub">P, Q e R são proposições simples, <strong>1</strong> é a proposição verdadeira e <strong>0</strong> a falsa. Em cada tabela a última coluna (↔) só tem V: é isso que prova a equivalência (⇔).</p>
+    <nav class="atalhos" aria-label="Ir para a lei"><a href="#lei-1">1. Lei idempotente</a><a href="#lei-2">2. Lei da absorção</a><a href="#lei-3">3. Lei da negação</a><a href="#lei-4">4. Lei comutativa</a><a href="#lei-5">5. Lei associativa</a><a href="#lei-6">6. Lei de De Morgan</a><a href="#lei-7">7. Lei distributiva</a><a href="#lei-8">8. Lei da implicação</a><a href="#lei-9">9. Lei da equivalência</a><a href="#lei-10">10. Lei contrapositiva</a><a href="#lei-11">11. Lei da identidade</a></nav>
+    <div class="grade-tabelas">
+      <article class="card lei" id="lei-1"><h3>1. Lei idempotente</h3><p class="sub">Repetir a mesma frase não muda nada.</p><div class="provas"><div class="prova"><p class="formula"><strong>P ∧ P ⇔ P</strong></p><div data-tabela="(P ∧ P) ↔ (P)"></div></div><div class="prova"><p class="formula"><strong>P ∨ P ⇔ P</strong></p><div data-tabela="(P ∨ P) ↔ (P)"></div></div></div></article>
+      <article class="card lei" id="lei-2"><h3>2. Lei da absorção</h3><p class="sub">A letra sozinha “engole” o parêntese que a contém.</p><div class="provas"><div class="prova"><p class="formula"><strong>(P ∧ Q) ∨ P ⇔ P</strong></p><div data-tabela="((P ∧ Q) ∨ P) ↔ (P)"></div></div><div class="prova"><p class="formula"><strong>(P ∨ Q) ∧ P ⇔ P</strong></p><div data-tabela="((P ∨ Q) ∧ P) ↔ (P)"></div></div></div></article>
+      <article class="card lei" id="lei-3"><h3>3. Lei da negação</h3><p class="sub">Dois “não” se cancelam.</p><div class="provas"><div class="prova"><p class="formula"><strong>¬(¬P) ⇔ P</strong></p><div data-tabela="(¬(¬P)) ↔ (P)"></div></div></div></article>
+      <article class="card lei" id="lei-4"><h3>4. Lei comutativa</h3><p class="sub">A ordem não importa.</p><div class="provas"><div class="prova"><p class="formula"><strong>P ∧ Q ⇔ Q ∧ P</strong></p><div data-tabela="(P ∧ Q) ↔ (Q ∧ P)"></div></div><div class="prova"><p class="formula"><strong>P ∨ Q ⇔ Q ∨ P</strong></p><div data-tabela="(P ∨ Q) ↔ (Q ∨ P)"></div></div></div></article>
+      <article class="card lei" id="lei-5"><h3>5. Lei associativa</h3><p class="sub">Com o mesmo conectivo, os parênteses podem mudar de lugar.</p><div class="provas"><div class="prova"><p class="formula"><strong>(P ∧ Q) ∧ R ⇔ P ∧ (Q ∧ R)</strong></p><div data-tabela="((P ∧ Q) ∧ R) ↔ (P ∧ (Q ∧ R))"></div></div><div class="prova"><p class="formula"><strong>(P ∨ Q) ∨ R ⇔ P ∨ (Q ∨ R)</strong></p><div data-tabela="((P ∨ Q) ∨ R) ↔ (P ∨ (Q ∨ R))"></div></div></div></article>
+      <article class="card lei" id="lei-6"><h3>6. Lei de De Morgan</h3><p class="sub">O “não” entra no parêntese e troca “e” por “ou”.</p><div class="provas"><div class="prova"><p class="formula"><strong>¬(P ∨ Q) ⇔ ¬P ∧ ¬Q</strong></p><div data-tabela="(¬(P ∨ Q)) ↔ (¬P ∧ ¬Q)"></div></div><div class="prova"><p class="formula"><strong>¬(P ∧ Q) ⇔ ¬P ∨ ¬Q</strong></p><div data-tabela="(¬(P ∧ Q)) ↔ (¬P ∨ ¬Q)"></div></div></div></article>
+      <article class="card lei" id="lei-7"><h3>7. Lei distributiva</h3><p class="sub">Distribuir (ou colocar em evidência), como na matemática.</p><div class="provas"><div class="prova"><p class="formula"><strong>P ∧ (Q ∨ R) ⇔ (P ∧ Q) ∨ (P ∧ R)</strong></p><div data-tabela="(P ∧ (Q ∨ R)) ↔ ((P ∧ Q) ∨ (P ∧ R))"></div></div><div class="prova"><p class="formula"><strong>P ∨ (Q ∧ R) ⇔ (P ∨ Q) ∧ (P ∨ R)</strong></p><div data-tabela="(P ∨ (Q ∧ R)) ↔ ((P ∨ Q) ∧ (P ∨ R))"></div></div></div></article>
+      <article class="card lei" id="lei-8"><h3>8. Lei da implicação</h3><p class="sub">“Se P, então Q” é o mesmo que “não P, ou Q”.</p><div class="provas"><div class="prova"><p class="formula"><strong>P → Q ⇔ ¬P ∨ Q</strong></p><div data-tabela="(P → Q) ↔ (¬P ∨ Q)"></div></div></div></article>
+      <article class="card lei" id="lei-9"><h3>9. Lei da equivalência</h3><p class="sub">Mão dupla: vai e volta.</p><div class="provas"><div class="prova"><p class="formula"><strong>P ↔ Q ⇔ (P → Q) ∧ (Q → P)</strong></p><div data-tabela="(P ↔ Q) ↔ ((P → Q) ∧ (Q → P))"></div></div></div></article>
+      <article class="card lei" id="lei-10"><h3>10. Lei contrapositiva</h3><p class="sub">Inverte a ordem e nega os dois.</p><div class="provas"><div class="prova"><p class="formula"><strong>P → Q ⇔ ¬Q → ¬P</strong></p><div data-tabela="(P → Q) ↔ (¬Q → ¬P)"></div></div></div></article>
+      <article class="card lei" id="lei-11"><h3>11. Lei da identidade</h3><p class="sub">1 é “sempre verdade” e 0 é “sempre falso”.</p><div class="provas"><div class="prova"><p class="formula"><strong>P ∨ ¬P ⇔ 1</strong></p><div data-tabela="(P ∨ ¬P) ↔ (1)"></div></div><div class="prova"><p class="formula"><strong>P ∨ 1 ⇔ 1</strong></p><div data-tabela="(P ∨ 1) ↔ (1)"></div></div><div class="prova"><p class="formula"><strong>P ∨ 0 ⇔ P</strong></p><div data-tabela="(P ∨ 0) ↔ (P)"></div></div><div class="prova"><p class="formula"><strong>P ∧ ¬P ⇔ 0</strong></p><div data-tabela="(P ∧ ¬P) ↔ (0)"></div></div><div class="prova"><p class="formula"><strong>P ∧ 0 ⇔ 0</strong></p><div data-tabela="(P ∧ 0) ↔ (0)"></div></div><div class="prova"><p class="formula"><strong>P ∧ 1 ⇔ P</strong></p><div data-tabela="(P ∧ 1) ↔ (P)"></div></div></div></article>
+      <article class="card lei" id="lei-extra"><h3>Extra: negação do condicional</h3><p class="sub">Negar “se P, então Q” é afirmar P e negar Q.</p><div class="provas"><div class="prova"><p class="formula"><strong>¬(P → Q) ⇔ P ∧ ¬Q</strong></p><div data-tabela="¬(P → Q) ↔ (P ∧ ¬Q)"></div></div></div></article>
+    </div>
+    <p>Veja como usar as leis em <a href="estudos.html#simplificar">Simplificar e converter sentenças</a>. As portas lógicas (0 e 1) estão em <a href="estudos.html#circuitos">Circuitos</a>.</p>
+
+    <section class="card destaque" id="gerador">
+      <h2 style="margin-top:0">🧮 Gerador de tabela-verdade</h2>
+      <p>Escreva uma fórmula com as letras p, q, r, s, t, u. Ele monta a tabela e diz se é tautologia, contradição ou contingência.</p>
+      <form id="form-tabela" class="entrada">
+        <input id="formula" type="text" value="(p → q) ∧ (q → r) → (p → r)" aria-label="Fórmula lógica" autocomplete="off" spellcheck="false">
+        <button class="principal" type="submit">Gerar tabela</button>
+      </form>
+      <div class="simbolos" id="simbolos">
+        <button type="button">¬</button><button type="button">∧</button><button type="button">∨</button><button type="button">⊻</button><button type="button">↑</button><button type="button">↓</button><button type="button">→</button><button type="button">↔</button><button type="button">(</button><button type="button">)</button><button type="button">p</button><button type="button">q</button><button type="button">r</button>
+      </div>
+      <p class="resultado" id="classe" aria-live="polite"></p>
+      <div id="saida"></div>
+    </section>
+  </main>
+
+  <footer>Trabalho acadêmico de Lógica Matemática · Victor Rafael de Oliveira Dias · Fatec Cotia · 2026</footer>
+
+  <script src="assets/logica.js"></script>
+  <script src="assets/estudos.js"></script>
+  <script src="assets/imprimir.js"></script>
+</body>
+</html>
