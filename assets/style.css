@@ -209,6 +209,12 @@ button.principal, button.ativo { background: var(--blue); border-color: var(--bl
 .filtros { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
 .ferramentas { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; align-items: center; }
 .ferramentas span { color: var(--muted); font-size: .88rem; }
+.ferramentas input { flex: 1 1 260px; max-width: 420px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font: inherit; }
+.ferramentas .estudar { background: #fff6d6; border: 1px solid #e8c65a; color: var(--text); border-radius: 10px; padding: 8px 15px; font-weight: 600; text-decoration: none; }
+.ferramentas .estudar[hidden] { display: none; }
+.mapa-caixa .no { cursor: pointer; outline: none; }
+.mapa-caixa .no:hover text { text-decoration: underline; }
+.mapa-caixa .no:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
 .mapa-caixa {
   background: #f5fafb;
   border: 1px solid var(--line);
