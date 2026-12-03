@@ -22,25 +22,22 @@
   </header>
 
   <main>
-    <h2 style="margin-top:0">🗺️ Mapa mental de Lógica Matemática</h2>
-    <p class="sub">O <strong>mapa completo</strong> reúne a disciplina inteira. Os outros botões mostram um tema de cada vez, já com todos os detalhes.</p>
+    <h2 style="margin-top:0">🗺️ Mapa mental das Tabelas-verdade</h2>
+    <p class="sub">Os conectivos, a classificação, NAND, NOR, equivalência, implicação e as 11 leis lógicas em uma única folha. Baixe o PDF (A4 deitado) para imprimir ou desenhar no papel.</p>
 
-    <div class="filtros" id="filtros"></div>
-    <div class="ferramentas">
-      <input type="search" id="procurar" placeholder="🔎 Procurar no mapa: De Morgan, FNC…" aria-label="Procurar no mapa" autocomplete="off">
-      <span id="achados" role="status"></span>
-      <button type="button" id="expandir">Abrir tudo</button>
-      <button type="button" id="recolher">Resumir</button>
-    </div>
     <div class="ferramentas">
       <button type="button" id="menos" aria-label="Diminuir">➖</button>
       <button type="button" id="mais" aria-label="Aumentar">➕</button>
       <button type="button" id="ajustar">Ajustar à tela</button>
-      <button type="button" id="baixar" class="principal">⬇️ Baixar imagem (PNG)</button>
-      <a class="estudar" id="estudar" href="estudos.html" hidden>📖 Estudar este tema</a>
-      <span>Clique em um tópico com <strong>+</strong> ou <strong>−</strong> para abrir ou fechar. Arraste o mapa para navegar.</span>
+      <a class="estudar" href="pdf/mapa-tabelas-verdade.pdf" download="Mapa-mental-Tabelas-verdade.pdf">⬇️ Baixar PDF (A4)</a>
+      <a class="estudar" href="tabelas.html">📖 Estudar as tabelas-verdade</a>
+      <span>Arraste o mapa para navegar.</span>
     </div>
-    <div class="mapa-caixa" id="mapa"></div>
+    <div class="mapa-caixa" id="caixa">
+      <div id="base" style="position:relative;margin:0 auto;background:#fff">
+        <iframe id="quadro" src="assets/mapa-tabelas.html" title="Mapa mental das tabelas-verdade" width="1123" height="794" scrolling="no" style="position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none"></iframe>
+      </div>
+    </div>
   </main>
 
   <footer>Trabalho acadêmico de Lógica Matemática · Victor Rafael de Oliveira Dias · Fatec Cotia · 2026</footer>

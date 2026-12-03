@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa mental das tabelas-verdade</title>
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 1123px; height: 794px; background: #fff; overflow: hidden; }
+body { font-family: "Segoe UI", "Segoe UI Symbol", Arial, sans-serif; color: #1c2533; font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pagina { position: relative; width: 1123px; height: 794px; padding: 6mm 8mm 5mm 8mm; display: flex; flex-direction: column; overflow: hidden; }
+.mapa { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+svg.liga { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.linha { display: flex; gap: 8px; z-index: 2; }
+.topo { display: flex; flex-direction: column; }
+.pill { --c: #2a6fb0; align-self: center; background: var(--c); color: #fff; border-radius: 14px; padding: 5px 14px; font-weight: 700; font-size: 13.5px; text-align: center; white-space: nowrap; z-index: 2; }
+.meio { display: flex; align-items: stretch; justify-content: space-between; gap: 22px; margin: 10px 0; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 5px; z-index: 2; min-width: 0; }
+.centro { flex: 0 0 auto; display: flex; align-items: center; gap: 22px; }
+.raiz { background: #1f3a5f; color: #fff; border-radius: 50%; width: 178px; height: 178px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; z-index: 2; box-shadow: 0 0 0 5px #dfe6f1; }
+.raiz b { font-size: 19px; line-height: 1.12; margin-bottom: 5px; }
+.raiz small { font-size: 10.5px; line-height: 1.3; }
+.raiz hr { width: 70%; border: 0; border-top: 1px solid rgba(255,255,255,.4); margin: 4px 0; }
+.f { --c: #2a6fb0; flex: 1; min-width: 0; border: 1.5px solid var(--c); border-radius: 9px; padding: 5px 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; background: #fff; }
+.f .simb { font-size: 21px; font-weight: 700; color: var(--c); line-height: 1.05; }
+.f .nome { font-size: 12.5px; font-weight: 700; line-height: 1.1; }
+.f .le { font-size: 10.5px; color: #4a5565; line-height: 1.15; }
+.f .reg { font-size: 11px; font-weight: 700; line-height: 1.15; background: color-mix(in srgb, var(--c) 14%, #fff); border-radius: 5px; padding: 1px 5px; margin: 2px 0; }
+.topof { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+/* cartões horizontais (colunas laterais) */
+.f.h { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 4px 8px; }
+.f.h .txt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.f.h .cab { display: flex; align-items: baseline; gap: 6px; }
+.f.h .simb { font-size: 18px; }
+.f.h .reg { margin: 0; }
+table.tv { border-collapse: collapse; font-size: 10.5px; flex: 0 0 auto; }
+table.tv th, table.tv td { border: 1px solid #7d8999; padding: 0 5px; text-align: center; min-width: 22px; line-height: 1.22; }
+table.tv th { background: #eef1f6; font-weight: 700; white-space: nowrap; }
+table.tv th.res { background: var(--c); color: #fff; border-color: var(--c); }
+table.tv td.F { color: #a3321f; } table.tv td.V { color: #1b6b3a; }
+table.tv td.res { font-weight: 700; }
+table.tv td.res.F { background: #f6dcd6; } table.tv td.res.V { background: #d8efe0; }
+/* leis */
+.lei { align-items: stretch; text-align: left; justify-content: flex-start; padding: 4px 8px; }
+.lei .nome { text-align: center; color: var(--c); font-size: 13px; margin-bottom: 2px; }
+.lei div.l { font-size: 11px; line-height: 1.3; font-family: "Cambria Math", "Segoe UI Symbol", "Segoe UI", serif; padding: 1px 0; border-top: 1px dotted #b8c0cc; }
+.lei div.l b { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5px; margin-right: 8px; }
+.lei div.l span { white-space: nowrap; margin-right: 10px; display: inline-block; }
+</style>
+</head>
+<body>
+<section class="pagina">
+  <div class="mapa" id="mapa">
+    <div class="topo" id="topo"></div>
+    <div class="meio">
+      <div class="col" id="esq"></div>
+      <div class="centro">
+        <div class="pill" id="pEsq" style="--c:#1f8a5b">Classificação</div>
+        <div class="raiz" id="raiz"><b>Tabelas-verdade</b><small>V = verdadeiro · F = falso</small><hr><small>linhas = 2ⁿ</small><small>Ordem: ( ) ¬ ∧ ∨ → ↔</small></div>
+        <div class="pill" id="pDir" style="--c:#c2701b">Outros</div>
+      </div>
+      <div class="col" id="dir"></div>
+    </div>
+    <div class="base" id="base"></div>
+  </div>
+</section>
+<script>
+const L = b => b ? 'V' : 'F';
+function tabela(vars, cols) {
+  const n = vars.length, linhas = 1 << n;
+  let h = '<table class="tv"><tr>' + vars.map(x => `<th>${x}</th>`).join('') + cols.map(c => `<th class="${c.res ? 'res' : ''}">${c.h}</th>`).join('') + '</tr>';
+  for (let r = 0; r < linhas; r++) {
+    const v = vars.map((_, k) => ((r >> (n - 1 - k)) & 1) === 0);
+    h += '<tr>' + v.map(x => `<td class="${L(x)}">${L(x)}</td>`).join('') + cols.map(c => { const x = c.f(...v); return `<td class="${c.res ? 'res ' : ''}${L(x)}">${L(x)}</td>`; }).join('') + '</tr>';
+  }
+  return h + '</table>';
+}
+const T2 = (h, f) => tabela(['p','q'], [{h, f, res:1}]);
+const folha = (simb, nome, le, reg, tab, cor) => `<div class="f" style="--c:${cor}"><div class="topof"><div class="simb">${simb}</div><div class="nome">${nome}</div>${le ? `<div class="le">${le}</div>` : ''}</div>${reg ? `<div class="reg">${reg}</div>` : ''}${tab}</div>`;
+const horiz = (simb, nome, le, reg, tab, cor) => `<div class="f h" style="--c:${cor}"><div class="txt"><div class="cab"><span class="simb">${simb}</span><span class="nome">${nome}</span></div>${le ? `<div class="le">${le}</div>` : ''}${reg ? `<div class="reg">${reg}</div>` : ''}</div>${tab}</div>`;
+const lei = (nome, grupos, peso, cor) => `<div class="f lei" style="--c:${cor};flex:${peso||1}"><div class="nome">${nome}</div>${grupos.map(g => `<div class="l"><b>${g[0]}</b>${g[1].map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div>`;
+
+const AZ = '#2a6fb0', VD = '#1f8a5b', LR = '#c2701b', RX = '#8a4fb0';
+
+// topo: conectivos básicos (cartões em cima, rótulo embaixo)
+document.getElementById('topo').innerHTML =
+  `<div class="linha" id="fTopo">` + [
+    folha('¬p', 'Negação', '“não p”', 'inverte', tabela(['p'], [{h:'¬p', f:p=>!p, res:1}]), AZ),
+    folha('p ∧ q', 'Conjunção', '“p e q”', 'V só se as duas V', T2('p ∧ q', (p,q)=>p&&q), AZ),
+    folha('p ∨ q', 'Disjunção', '“p ou q”', 'F só se as duas F', T2('p ∨ q', (p,q)=>p||q), AZ),
+    folha('p ⊻ q', 'Disj. exclusiva', '“ou p ou q”', 'V se diferentes', T2('p ⊻ q', (p,q)=>p!==q), AZ),
+    folha('p → q', 'Condicional', '“se p, então q”', 'F só se p V e q F', T2('p → q', (p,q)=>!p||q), AZ),
+    folha('p ↔ q', 'Bicondicional', '“p se, e somente se, q”', 'V se iguais', T2('p ↔ q', (p,q)=>p===q), AZ),
+  ].join('') + `</div><div class="pill" id="pTopo" style="--c:${AZ};margin-top:12px">Conectivos básicos</div>`;
+
+// esquerda: classificação
+document.getElementById('esq').innerHTML = [
+  horiz('T', 'Tautologia', '', 'última coluna toda V', tabela(['p'], [{h:'p ∨ ¬p', f:p=>p||!p, res:1}]), VD),
+  horiz('C', 'Contradição', '', 'última coluna toda F', tabela(['p'], [{h:'p ∧ ¬p', f:p=>p&&!p, res:1}]), VD),
+  horiz('?', 'Contingência', '', 'mistura de V e F', tabela(['p','q'], [{h:'p ∧ q', f:(p,q)=>p&&q, res:1}]), VD),
+].join('');
+
+// direita: outros
+document.getElementById('dir').innerHTML = [
+  horiz('p ↑ q', 'NAND', '¬(p ∧ q)', 'F só se as duas V', T2('p ↑ q', (p,q)=>!(p&&q)), LR),
+  horiz('p ↓ q', 'NOR', '¬(p ∨ q)', 'V só se as duas F', T2('p ↓ q', (p,q)=>!(p||q)), LR),
+  horiz('A ⇔ B', 'Equivalência', 'colunas finais iguais', '', tabela(['p','q'], [{h:'p → q', f:(p,q)=>!p||q, res:1}, {h:'¬p ∨ q', f:(p,q)=>!p||q, res:1}]), LR),
+  horiz('A ⇒ B', 'Implicação', 'A é V ⇒ B é V', '', tabela(['p','q'], [{h:'p ∧ q', f:(p,q)=>p&&q, res:1}, {h:'p', f:(p,q)=>p, res:1}]), LR),
+].join('');
+
+// base: leis (rótulo em cima, cartões embaixo)
+document.getElementById('base').innerHTML = `<div class="pill" id="pBase" style="--c:${RX};display:block;width:max-content;margin:0 auto 12px">Leis lógicas</div><div class="linha" id="fBase">` + [
+  lei('Simplificar', [
+    ['Idempotente', ['P ∧ P ⇔ P', 'P ∨ P ⇔ P']],
+    ['Absorção', ['(P ∧ Q) ∨ P ⇔ P', '(P ∨ Q) ∧ P ⇔ P']],
+    ['Negação', ['¬(¬P) ⇔ P']],
+    ['Identidade', ['P ∨ ¬P ⇔ 1', 'P ∨ 1 ⇔ 1', 'P ∨ 0 ⇔ P', 'P ∧ ¬P ⇔ 0', 'P ∧ 0 ⇔ 0', 'P ∧ 1 ⇔ P']],
+  ], 1, RX),
+  lei('Reorganizar', [
+    ['Comutativa', ['P ∧ Q ⇔ Q ∧ P', 'P ∨ Q ⇔ Q ∨ P']],
+    ['Associativa', ['(P ∧ Q) ∧ R ⇔ P ∧ (Q ∧ R)', '(P ∨ Q) ∨ R ⇔ P ∨ (Q ∨ R)']],
+    ['Distributiva', ['P ∧ (Q ∨ R) ⇔ (P ∧ Q) ∨ (P ∧ R)', 'P ∨ (Q ∧ R) ⇔ (P ∨ Q) ∧ (P ∨ R)']],
+  ], 1.2, RX),
+  lei('Trocar conectivos', [
+    ['De Morgan', ['¬(P ∨ Q) ⇔ ¬P ∧ ¬Q', '¬(P ∧ Q) ⇔ ¬P ∨ ¬Q']],
+    ['Implicação', ['P → Q ⇔ ¬P ∨ Q']],
+    ['Equivalência', ['P ↔ Q ⇔ (P → Q) ∧ (Q → P)']],
+    ['Contrapositiva', ['P → Q ⇔ ¬Q → ¬P']],
+  ], 1, RX),
+].join('') + `</div>`;
+
+function ligar() {
+  const mapa = document.getElementById('mapa'), m = mapa.getBoundingClientRect(), ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'liga');
+  const R = el => { const r = el.getBoundingClientRect(); return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, b: r.bottom - m.top, cx: (r.left + r.right) / 2 - m.left, cy: (r.top + r.bottom) / 2 - m.top }; };
+  const tr = (d, cor, w) => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', cor); p.setAttribute('stroke-width', w || 2.2); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); svg.appendChild(p); };
+  const $ = id => document.getElementById(id);
+  const cor = el => getComputedStyle(el).getPropertyValue('--c').trim();
+  const raiz = R($('raiz'));
+  // raiz -> rótulos
+  const pT = R($('pTopo')), pB = R($('pBase')), pE = R($('pEsq')), pD = R($('pDir'));
+  tr(`M${raiz.cx},${raiz.t} L${pT.cx},${pT.b}`, cor($('pTopo')), 3);
+  tr(`M${raiz.cx},${raiz.b} L${pB.cx},${pB.t}`, cor($('pBase')), 3);
+  tr(`M${raiz.l},${raiz.cy} L${pE.r},${pE.cy}`, cor($('pEsq')), 3);
+  tr(`M${raiz.r},${raiz.cy} L${pD.l},${pD.cy}`, cor($('pDir')), 3);
+  // rótulo -> cartões (topo e base)
+  const barra = (pill, linhaEl, topo) => {
+    const p = R(pill), fs = [...linhaEl.querySelectorAll(':scope > .f')].map(R), c = cor(pill);
+    const bus = topo ? fs[0].b + 7 : fs[0].t - 7;
+    let d = `M${p.cx},${topo ? p.t : p.b} V${bus} M${fs[0].cx},${bus} H${fs[fs.length - 1].cx}`;
+    fs.forEach(f => { d += ` M${f.cx},${bus} V${topo ? f.b : f.t}`; });
+    tr(d, c);
+  };
+  barra($('pTopo'), $('fTopo'), true);
+  barra($('pBase'), $('fBase'), false);
+  // rótulo -> cartões (laterais)
+  const lateral = (pill, col, esquerda) => {
+    const p = R(pill), fs = [...col.querySelectorAll(':scope > .f')].map(R), c = cor(pill);
+    const borda = esquerda ? fs[0].r : fs[0].l;
+    const tronco = esquerda ? (borda + p.l) / 2 : (borda + p.r) / 2;
+    let d = `M${esquerda ? p.l : p.r},${p.cy} H${tronco} M${tronco},${fs[0].cy} V${fs[fs.length - 1].cy}`;
+    fs.forEach(f => { d += ` M${tronco},${f.cy} H${borda}`; });
+    tr(d, c);
+  };
+  lateral($('pEsq'), $('esq'), true);
+  lateral($('pDir'), $('dir'), false);
+  mapa.insertBefore(svg, mapa.firstChild);
+}
+document.fonts.ready.then(() => requestAnimationFrame(() => { ligar(); document.body.setAttribute('data-pronto', '1'); }));
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ Site da disciplina **MAT018 – Lógica Matemática** (Fatec Cotia, Ciência de 
 | `estudos.html` | Assuntos das aulas, gerador de tabela-verdade e circuitos |
 | `listas.html` | Listas de exercícios resolvidas (lógica e matemática) |
 | `tabelas.html` | Conectivos, tabelas-verdade e gerador |
-| `mapa-mental.html` | Mapa mental completo e por tema |
+| `mapa-mental.html` | Mapa mental das tabelas-verdade e leis lógicas (folha única, com PDF) |
 | `fatec.html` | Fatec Cotia, curso e disciplina |
 | `sobre.html` | Sobre o aluno |
 
